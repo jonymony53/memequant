@@ -39,7 +39,7 @@ Grouping wallets that “bought the same tokens” fails in memecoins: everyone 
    - buy-size similarity, d = |ln(size_a / size_b)|: `ln(σ₀/σ₁) − d²/2σ₁² + d²/2σ₀²` (σ₁ = 0.6, σ₀ = 1.6)
 4. **Decision.** `P = 1 / (1 + e^−(LLR + ln(π/(1−π))))` with prior π = 0.001. Pairs with P ≥ 0.5 are linked; operator clusters are connected components (oversized ones are split with stricter thresholds). Fresh or low-history wallets are scored against whole clusters and shown as **likely** members – how rotated wallets are caught.
 
-**Temporal validation (no leakage).** The model is fit on the earliest 70% of tokens and evaluated on the newest 30%. When two wallets of the same cluster bought the same unseen token, they entered within ±2 s **85%** of the time, versus **14%** for unrelated linked pairs and **40%** for the usual shared-token overlap rule (latest run; numbers are recomputed on every rebuild and stored in `clusters.sqlite`).
+**Temporal validation (no leakage).** The model is fit on the earliest 70% of tokens and evaluated on the newest 30%. When two wallets of the same cluster bought the same unseen token, they entered within ±2 s **85%** of the time, versus **13%** for unrelated linked pairs and **40%** for the usual shared-token overlap rule (latest run; numbers are recomputed on every rebuild and stored in `clusters.sqlite`).
 
 Clusters are statistical evidence, not proof of common ownership.
 
