@@ -52,7 +52,7 @@
    const go=()=>{if(location.hash==='#watch')location.replace('#watch@'+i.replay.m)};
    window.addEventListener('hashchange',go,true);go();
    const bar=document.createElement('div');bar.className='demoBar';
-   bar.innerHTML='Public demo · real data snapshot from '+new Date(i.at*1000).toUTCString().slice(5,22)+' UTC · Axiom Live replays a recorded token · <a href="https://github.com/jonymony53/memequant/tree/main/Brave-MemeQuant" target="_blank" rel="noopener" id="repoLink">run it live locally (see README)</a>';
+   bar.innerHTML='Public demo · real data snapshot from '+new Date(i.at*1000).toUTCString().slice(5,22)+' UTC · Axiom Live replays a recorded token · <a href="https://github.com/jonymony53/memequant" target="_blank" rel="noopener" id="repoLink">run it live locally (see README)</a>';
    document.body.prepend(bar);
   }
  });
