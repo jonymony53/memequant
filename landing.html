@@ -23,6 +23,9 @@ nav .links a:hover{color:var(--fg)}
 .btn.primary{background:var(--fg);color:#0a0a0a;border-color:var(--fg)}
 .btn.primary:hover{background:#d6d6d6}
 .hero{padding:110px 0 0}
+.freeBadge{display:inline-flex;align-items:center;gap:8px;margin-left:14px;padding:4px 10px;border:1px solid #2c2c2c;border-radius:99px;font:12px var(--mono);color:#d8d8d8;letter-spacing:.3px;vertical-align:middle}
+.freeBadge i{width:6px;height:6px;border-radius:50%;background:#2fbf86;display:inline-block}
+.freeNote{font:12px var(--mono);color:var(--dim);margin:14px 0 0}
 .eyebrow{font:12px var(--mono);color:var(--dim);letter-spacing:.6px;text-transform:uppercase}
 h1{font-size:clamp(44px,7vw,88px);line-height:.98;letter-spacing:-3px;margin:20px 0 26px;font-weight:680;max-width:950px}
 h1 em{font-style:normal;color:#6b6b6b;text-decoration:line-through;text-decoration-thickness:4px;text-decoration-color:var(--bot)}
@@ -130,13 +133,14 @@ footer p{margin:6px 0 0;max-width:600px}
 </nav>
 
 <header class="hero">
- <div class="eyebrow">Pump.fun · Solana · on-chain forensics</div>
+ <div class="eyebrow">Pump.fun · Solana · on-chain forensics<span class="freeBadge"><i></i>Free until 31 Dec 2026</span></div>
  <h1>Half the trenches is <em>organic</em> fake.</h1>
  <p class="lead">Every green candle looks like demand. In our data, <b><span data-f="fakePct">46%</span> of the buy volume</b> in fresh Pump.fun tokens comes from bots, copy traders and wallet clusters run by the same people. MemeQuant shows you who they are, how much they hold and what they did last time.</p>
  <div class="cta">
   <a class="btn primary" href="/app">See who is buying</a>
   <a class="btn" href="/extension.zip" download>Download extension</a>
  </div>
+ <p class="freeNote">Full access is free until 31 December 2026. Pricing for 2027 will be announced before then.</p>
 
  <div class="split" id="fake">
   <div class="head"><b data-f="fakePct">46%</b><span>of sampled buy volume is not independent traders. In <b data-f="domPct" style="font:inherit;color:var(--fg)">49%</b> of tokens they make up most of the first minute.</span></div>
@@ -303,7 +307,7 @@ footer p{margin:6px 0 0;max-width:600px}
 <footer>
  <div>
   <a class="logo" href="/"><svg viewBox="0 0 24 18" aria-hidden="true"><path d="M5 0h4L4 18H0zM12 0h4l-5 18H7zM19 0h4l-5 18h-4z" fill="currentColor"/></svg>MemeQuant</a>
-  <p><a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener" style="text-decoration:underline">Data by CoinGecko API</a>, Solana RPC and a live Pump.fun stream. Numbers update with every rebuild of the database. Clusters are statistical evidence, not proof of common ownership. Not financial advice.</p>
+  <p><a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener" style="text-decoration:underline">Data by CoinGecko API</a>, Solana RPC and a live Pump.fun stream. Numbers update with every rebuild of the database. Clusters are statistical evidence, not proof of common ownership. Free until 31 December 2026. Not financial advice.</p>
  </div>
  <div>Built for the CoinGecko × Superteam hackathon</div>
 </footer>

@@ -6,3 +6,9 @@
 *.next
 __pycache__/
 training/*.sqlite*
+.env.*
+!.env.example
+tracked_axiom.json
+*names-axiom*.json
+Axiom-Wallets-Zuordnung.md
+*.mp4
