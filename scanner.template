@@ -1,0 +1,26 @@
+<style>
+[hidden]{display:none!important}.scan{display:grid;grid-template-columns:235px minmax(0,1fr);gap:14px}.scan aside{max-height:900px;display:flex;flex-direction:column}.scan .box{max-height:none}.scan .chart{min-height:0}#tv{height:400px;position:relative;margin:12px 0}#tv svg{min-width:0;margin:0}#hits{height:290px}#poolHead{font-size:20px;overflow-wrap:anywhere}#tradeLog{max-height:290px}.scan .below{grid-template-columns:1fr 1fr}.scan .entry{line-height:1.55}.scan .entry small{font-size:11px}.scan select{font-size:12px}.scan .summary{gap:20px}.scan .summary b{font-size:16px}.scan .list{min-height:0}#candleLabel{font:12px var(--mono);color:#ccc;min-height:18px;margin-top:16px}.scan .entry strong{font:600 14px system-ui}.scan .entry a{font-size:11px}.scan td,.scan th{padding:10px}#focusName{overflow-wrap:anywhere}.scan .pad{padding:13px}#hits tr.chosen{background:#303030}#overview{max-height:340px}
+@media(max-width:1050px){.scan .below{grid-template-columns:1fr}}@media(max-width:780px){.scan{display:block}.scan aside{max-height:265px;margin-bottom:12px}#tv{height:315px}}
+</style>
+<div id="scanner">
+<nav><div><a href="index.html">← Wallet dashboard</a><h1>Token scanner</h1><p id="scanTime"></p></div><button id="openWallets">Wallet analysis ↗</button></nav>
+<div class="scan">
+<aside><div class="pad"><input aria-label="Token or mint" id="poolQuery" placeholder="Search token or mint"></div>
+<div class="pad" style="padding-top:0"><select aria-label="Sort order" id="poolOrder"><option value="overlap">Recurring addresses</option><option value="known">Known addresses</option><option value="volume">Trading volume</option></select></div>
+<div class="list" id="poolList"></div></aside>
+<div style="min-width:0"><section class="chart">
+<div class="row"><div><h2 id="poolHead"></h2><small id="mintLink"></small></div><div class="switch" id="intervals"><button>1m</button><button>5m</button><button>15m</button></div></div>
+<div class="summary" id="poolStats"></div>
+<div id="candleLabel"></div><div id="tv"></div>
+<div class="row"><span id="focusName" class="mono"></span><button id="fit">Full range</button></div>
+<p id="markerInfo"></p>
+<small>TradingView Lightweight Charts™ © 2025 TradingView, Inc. · <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a> · Prices and volume from CoinGecko</small>
+</section>
+<div class="below">
+<section><div class="pad"><h2>Pool wallets</h2><p>Select an address to highlight its trades. Pools counts matches in this scan.</p><input id="findAddress" placeholder="Search wallets" aria-label="Search this pool for a wallet"></div>
+<div class="scroll" id="hits"><table><thead><tr><th>Address</th><th>Pools</th><th>B / S</th><th>USD</th></tr></thead><tbody id="poolWallets"></tbody></table></div></section>
+<section><div class="pad"><h2>Wallet trades</h2><p id="otherPools"></p></div><div id="tradeLog" class="scroll"><table><thead><tr><th>UTC ↗</th><th>Side</th><th>USD</th></tr></thead><tbody id="walletLog"></tbody></table></div></section>
+</div></div></div>
+<section style="margin-top:14px"><div class="pad"><h2>Addresses shared with other pools</h2><p>Overlap is the number of shared addresses divided by all distinct addresses in both samples.</p></div><div id="overview" class="scroll"><table><thead><tr><th>Pool</th><th>Shared</th><th>Overlap</th><th>Select shared wallets</th></tr></thead><tbody id="matches"></tbody></table></div></section>
+<footer>CoinGecko Pump.fun pools · one page of recent trades per pool. Known wallets also appear in the November 18 Bitquery window or saved CoinGecko history. Shared addresses can be services or bots.</footer>
+</div>

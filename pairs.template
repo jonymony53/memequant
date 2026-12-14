@@ -1,0 +1,15 @@
+<section class="pad" id="pairPanel">
+<div class="row"><h2>Wallet pairs</h2><small id="pairCount"></small></div>
+<div class="actions"><select id="pattern" aria-label="Pattern">
+<option value="large">Two large buyers</option><option value="slot">Repeated next-slot buys</option>
+<option value="launch">Verified launch role</option><option value="both">Synchronized entry and exit</option>
+<option value="tight">High overlap</option><option value="early">Broad early buyers</option>
+<option value="fund">Shared SOL sender</option><option value="all">All pairs</option></select>
+<input id="addressA" placeholder="First address or prefix" aria-label="First address"><input id="addressB" placeholder="Second address or prefix" aria-label="Second address">
+<div class="tabs"><button id="pairPrev" aria-label="Previous pairs">←</button><small id="pairPage"></small><button id="pairNext" aria-label="Next pairs">→</button></div></div>
+<div class="scroll"><table><thead><tr><th>Open pair ↗</th><th>Shared</th><th>Jaccard</th><th>Buy ±5s</th><th>Next slot</th><th>Sell ±5s</th><th>Both</th><th>Launch role</th><th>SOL sources</th></tr></thead><tbody id="pairRows"></tbody></table></div>
+<p id="pairTip"></p>
+<details><summary>Filters and coverage</summary>
+<p>Each pair appears once. Arrows show the more frequent direction for a one-slot gap. Ties follow table order. Sales compare the first visible sale after entry for each wallet. The denominator counts jointly observed exits. Both means buys and sells within five seconds of each other.</p>
+<p>Large means a median average buy of at least $250 per mint. Next slot requires three matches in the same direction on at least 80% of shared tokens. High overlap requires five shared mints, Jaccard ≥60% and 80% near-simultaneous buys. Broad early buyers each hold at least 30 tokens, with Jaccard ≤20%, three shared buys in the first five seconds and three closely timed entries. Independent bots may match these patterns.</p>
+<p id="pairCoverage"></p><p>Launch roles come from the user or creator fields of Pump.fun CreateEvents. Shared SOL sources sent at least 0.01 SOL within 24h before each purchase of the same mint. We exclude observed swaps, self-transfers and senders to more than five sampled addresses. Zero indicates no match. A dash indicates missing coverage. The latest 100 transfers may miss the purchase window.</p></details></section>

@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MemeQuant · See who is really buying</title>
+<meta name="description" content="Nearly half of the buy volume in fresh Pump.fun tokens comes from bots, copy traders and coordinated wallet clusters. MemeQuant shows you who they are.">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<style>
+:root{--bg:#0a0a0a;--fg:#f2f2f2;--dim:#8d8d8d;--line:#222;--card:#111;--mono:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;--org:#2fbf86;--clu:#f2f2f2;--bot:#ef5b5b;--cop:#f2b84b;--lik:#7aa7ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1120px,90%);margin:auto}
+.logo{display:inline-flex;align-items:center;gap:11px;font-weight:650;font-size:18px;letter-spacing:-.4px}
+.logo svg{width:24px;height:18px}
+nav{display:flex;align-items:center;justify-content:space-between;height:72px;border-bottom:1px solid var(--line)}
+nav .links{display:flex;align-items:center;gap:28px;font-size:14px;color:var(--dim)}
+nav .links a:hover{color:var(--fg)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:7px;border:1px solid #333;font-size:14px;font-weight:500;transition:background .15s,border-color .15s}
+.btn:hover{border-color:#666}
+.btn.primary{background:var(--fg);color:#0a0a0a;border-color:var(--fg)}
+.btn.primary:hover{background:#d6d6d6}
+.hero{padding:110px 0 0}
+.eyebrow{font:12px var(--mono);color:var(--dim);letter-spacing:.6px;text-transform:uppercase}
+h1{font-size:clamp(44px,7vw,88px);line-height:.98;letter-spacing:-3px;margin:20px 0 26px;font-weight:680;max-width:950px}
+h1 em{font-style:normal;color:#6b6b6b;text-decoration:line-through;text-decoration-thickness:4px;text-decoration-color:var(--bot)}
+.lead{font-size:clamp(16px,1.7vw,20px);color:#b5b5b5;max-width:680px;margin:0 0 38px}
+.lead b{color:var(--fg);font-weight:600}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.split{margin-top:84px;border:1px solid var(--line);border-radius:14px;padding:28px;background:var(--card)}
+.split .head{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap}
+.split .head b{font:600 clamp(34px,4.6vw,56px) var(--mono);letter-spacing:-2px}
+.split .head span{color:var(--dim);font-size:14px;max-width:520px}
+.bar{display:flex;height:16px;border-radius:4px;overflow:hidden;margin:22px 0 14px;background:#1a1a1a}
+.bar i{display:block;height:100%;transition:width .6s}
+.keys{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13px;color:#b5b5b5}
+.keys span{display:inline-flex;align-items:center;gap:7px}.keys i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.keys b{font:600 13px var(--mono);color:var(--fg)}
+.cg{margin:18px 0 0;font:12px var(--mono);color:var(--dim)}.cg a{text-decoration:underline;color:#bbb}
+.numbers{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:40px}
+.numbers div{padding:24px 0 24px 22px;border-left:1px solid var(--line)}
+.numbers div:first-child{border-left:0;padding-left:0}
+.numbers b{display:block;font:600 clamp(22px,2.6vw,32px) var(--mono);letter-spacing:-1px}
+.numbers span{font-size:13px;color:var(--dim)}
+section{padding:110px 0 0}
+h2{font-size:clamp(28px,3.4vw,42px);letter-spacing:-1.3px;line-height:1.1;margin:14px 0 18px;font-weight:620}
+.sub{color:var(--dim);max-width:600px;margin:0}
+.fakes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:44px}
+.fake{border:1px solid var(--line);border-radius:12px;padding:24px;background:var(--card)}
+.fake i{display:block;width:26px;height:4px;border-radius:2px;margin-bottom:22px}
+.fake b{display:block;font-size:17px;margin-bottom:6px}
+.fake p{margin:0;color:#a8a8a8;font-size:14px}
+.uses{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:44px}
+.use{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;padding:26px;background:var(--card);transition:border-color .15s}
+.use:hover{border-color:#444}
+.use .ix{font:12px var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.6px}
+.use h3{font-size:20px;letter-spacing:-.4px;margin:30px 0 10px;font-weight:600}
+.use p{margin:0 0 22px;color:#a8a8a8;font-size:14px}
+.use .ex{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:#d6d6d6;font-style:italic}
+.use .ex b{font-style:normal}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:48px}
+.feature{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:28px;display:flex;flex-direction:column;min-height:320px;transition:border-color .15s}
+.feature:hover{border-color:#444}
+.feature .num{font:12px var(--mono);color:var(--dim)}
+.feature h3{font-size:21px;letter-spacing:-.5px;margin:38px 0 10px;font-weight:600}
+.feature p{color:#a8a8a8;margin:0 0 22px;font-size:14px}
+.feature ul{list-style:none;padding:0;margin:0 0 26px;font-size:13px;color:#c9c9c9}
+.feature li{padding:7px 0;border-top:1px solid var(--line)}
+.feature .go{margin-top:auto;font-size:14px;font-weight:500}
+.feature .go:after{content:" →"}
+.model{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:44px}
+.step{border:1px solid var(--line);border-radius:12px;padding:26px;background:var(--card)}
+.step .n{font:12px var(--mono);color:var(--dim)}
+.step h3{font-size:18px;margin:14px 0 8px;font-weight:600;letter-spacing:-.3px}
+.step p{margin:0 0 14px;color:#a8a8a8;font-size:14px}
+.f{font:13.5px/1.9 var(--mono);background:#0b0b0b;border:1px solid #1f1f1f;border-radius:8px;padding:14px 16px;color:#e6e6e6;overflow-x:auto;white-space:nowrap}
+.f var{font-style:italic;color:#9ec5ff}.f .c{color:#6d6d6d}
+.check{margin-top:14px;border:1px solid #2a3a2f;background:#0d1410;border-radius:12px;padding:28px;display:grid;grid-template-columns:1.1fr 1fr;gap:34px;align-items:center}
+.check h3{margin:0 0 8px;font-size:20px;letter-spacing:-.4px}
+.check p{margin:0;color:#a8b5ab;font-size:14px}
+.rates{display:grid;gap:14px}
+.rate small{display:flex;justify-content:space-between;font-size:13px;color:#b5b5b5;margin-bottom:6px}
+.rate small b{font-family:var(--mono);color:var(--fg)}
+.rate div{height:10px;background:#1a1f1b;border-radius:3px;overflow:hidden}.rate i{display:block;height:100%}
+.candles{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin-top:48px}
+.chart{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px 24px 18px;position:relative}
+.chart svg{width:100%;height:auto;display:block}
+.ai{position:absolute;top:16px;left:18px;font:600 12px var(--mono);padding:6px 10px;border-radius:6px;background:#0f3a2a;color:#7ff5c0;border:1px solid var(--org)}
+.legend{display:grid;gap:18px}
+.legend div{display:flex;gap:16px;align-items:flex-start}
+.legend i{flex-shrink:0;width:12px;height:30px;border-radius:2px;margin-top:3px}
+.legend b{display:block;font-weight:600;margin-bottom:2px}
+.legend span{color:var(--dim);font-size:14px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:48px;counter-reset:s}
+.st{border-top:1px solid #444;padding-top:20px}
+.st:before{counter-increment:s;content:"0" counter(s);font:12px var(--mono);color:var(--dim)}
+.st b{display:block;margin:14px 0 6px;font-weight:600}
+.st span{color:var(--dim);font-size:14px}
+.st code{font:13px var(--mono);color:var(--fg);background:#1a1a1a;padding:2px 6px;border-radius:4px}
+.download{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin-top:40px;padding:26px 28px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.download small{display:block;color:var(--dim);font-size:13px;margin-top:3px}
+footer{margin-top:130px;border-top:1px solid var(--line);padding:34px 0 50px;display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;font-size:13px;color:var(--dim)}
+footer p{margin:6px 0 0;max-width:600px}
+@media(max-width:860px){
+ nav .links a:not(.btn){display:none}
+ .hero{padding:70px 0 0}
+ .numbers{grid-template-columns:1fr 1fr}
+ .numbers div:nth-child(3){border-left:0;padding-left:0}
+ .numbers div:nth-child(n+3){border-top:1px solid var(--line)}
+ .features,.steps,.candles,.fakes,.model,.check,.uses{grid-template-columns:1fr}
+ .feature{min-height:0}
+ section{padding-top:80px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav>
+ <a class="logo" href="/"><svg viewBox="0 0 24 18" aria-hidden="true"><path d="M5 0h4L4 18H0zM12 0h4l-5 18H7zM19 0h4l-5 18h-4z" fill="currentColor"/></svg>MemeQuant</a>
+ <div class="links">
+  <a href="#fake">The problem</a>
+  <a href="#use">Use cases</a>
+  <a href="#detection">How it works</a>
+  <a href="#extension">Extension</a>
+  <a class="btn primary" href="/app">Open app</a>
+ </div>
+</nav>
+
+<header class="hero">
+ <div class="eyebrow">Pump.fun · Solana · on-chain forensics</div>
+ <h1>Half the trenches is <em>organic</em> fake.</h1>
+ <p class="lead">Every green candle looks like demand. In our data, <b><span data-f="fakePct">46%</span> of the buy volume</b> in fresh Pump.fun tokens comes from bots, copy traders and wallet clusters run by the same people. MemeQuant shows you who they are, how much they hold and what they did last time.</p>
+ <div class="cta">
+  <a class="btn primary" href="/app">See who is buying</a>
+  <a class="btn" href="/extension.zip" download>Download extension</a>
+ </div>
+
+ <div class="split" id="fake">
+  <div class="head"><b data-f="fakePct">46%</b><span>of sampled buy volume is not independent traders. In <b data-f="domPct" style="font:inherit;color:var(--fg)">49%</b> of tokens they make up most of the first minute.</span></div>
+  <div class="bar" id="bar"><i style="width:21%;background:var(--clu)"></i><i style="width:19%;background:var(--bot)"></i><i style="width:4%;background:var(--cop)"></i><i style="width:2%;background:var(--lik)"></i><i style="width:54%;background:var(--org)"></i></div>
+  <div class="keys">
+   <span><i style="background:var(--clu)"></i>Operator clusters <b data-f="cluster">21%</b></span>
+   <span><i style="background:var(--bot)"></i>Bots <b data-f="bot">19%</b></span>
+   <span><i style="background:var(--cop)"></i>Copy traders <b data-f="copy">4%</b></span>
+   <span><i style="background:var(--lik)"></i>Likely cluster wallets <b data-f="likely">2%</b></span>
+   <span><i style="background:var(--org)"></i>Independent wallets <b data-f="other">54%</b></span>
+  </div>
+ </div>
+
+ <p class="cg">Market data: <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">Data by CoinGecko API</a> · On-chain data: Solana RPC</p>
+ <div class="numbers">
+  <div><b data-f="tokens">5,178</b><span>Tokens analyzed</span></div>
+  <div><b data-f="wallets">84,265</b><span>Wallets profiled</span></div>
+  <div><b data-f="clusters">1,041</b><span>Operator clusters found</span></div>
+  <div><b data-f="lift">5.7×</b><span>Cluster accuracy vs. chance, unseen tokens</span></div>
+ </div>
+</header>
+
+<section id="use">
+ <div class="eyebrow">What you can use it for</div>
+ <h2>Look up a wallet. Check a coin.<br>Trade with your eyes open.</h2>
+ <div class="uses">
+  <a class="use" href="/app#">
+   <span class="ix">Research</span>
+   <h3>Find out who a wallet really is</h3>
+   <p>Paste any address and see its track record, its cluster, the side wallets that buy with it and the bots that copy it. Name wallets once and the names follow them everywhere.</p>
+   <span class="ex">“Is this KOL buying alone, or with twelve side wallets?”</span>
+  </a>
+  <a class="use" href="/app#ca">
+   <span class="ix">Screening</span>
+   <h3>See which coins are being crimed</h3>
+   <p>A live list of tokens whose first minute was mostly bought by clusters, bots and copy traders, and which cluster ran it. Check any CA before you ape.</p>
+   <span class="ex">“<b data-c="crimed">57%</b> of tokens with real volume fail this check.”</span>
+  </a>
+  <a class="use" href="/app#watch">
+   <span class="ix">Trading</span>
+   <h3>Trade with it, directly on Axiom</h3>
+   <p>Open a chart on Axiom and MemeQuant runs next to it: which cluster is buying right now, who is exiting, how much supply they hold, plus an AI flag on strong moves.</p>
+   <span class="ex">“The white candles were one cluster. The gray ones are them leaving.”</span>
+  </a>
+ </div>
+</section>
+
+<section>
+ <div class="eyebrow">What is fake</div>
+ <h2>Three ways volume is manufactured.</h2>
+ <p class="sub">None of these are visible on a normal chart. All of them leave patterns on-chain.</p>
+ <div class="fakes">
+  <div class="fake"><i style="background:var(--clu)"></i><b>Operator clusters</b><p>One team spreads buys across many fresh wallets so a launch looks like a crowd. They enter in the same seconds, buy similar sizes and exit together.</p></div>
+  <div class="fake"><i style="background:var(--cop)"></i><b>Copy traders</b><p>Bots that mirror a known wallet a few seconds later. They turn one buyer into several and inflate “smart money” signals.</p></div>
+  <div class="fake"><i style="background:var(--bot)"></i><b>Bots</b><p>Wallets that touch hundreds of tokens. They add volume everywhere and say nothing about the token itself.</p></div>
+ </div>
+</section>
+
+<section id="features">
+ <div class="eyebrow">The product</div>
+ <h2>Three views. One question:<br>who is actually trading?</h2>
+ <div class="features">
+  <a class="feature" href="/app#">
+   <span class="num">01</span>
+   <h3>Wallet database</h3>
+   <p>Every buyer we have seen, with track record, role and the wallets they really trade with.</p>
+   <ul><li>PnL, win rate, buy size per wallet</li><li>Operator clusters, copy traders and bots</li><li>Grows by itself from the live Pump.fun stream</li></ul>
+   <span class="go">Browse wallets</span>
+  </a>
+  <a class="feature" href="/app#ca">
+   <span class="num">02</span>
+   <h3>Token analysis</h3>
+   <p>Paste a contract address. Every trader is matched against the database.</p>
+   <ul><li>Supply held by known wallets and clusters</li><li>Fresh wallets matched to clusters by pattern</li><li>How those clusters exited on earlier tokens</li></ul>
+   <span class="go">Analyze a token</span>
+  </a>
+  <a class="feature" href="/app#watch">
+   <span class="num">03</span>
+   <h3>Axiom Live</h3>
+   <p>Open a token on Axiom. The extension hands it to MemeQuant and the chart starts streaming.</p>
+   <ul><li>Candles that show who is behind them</li><li>AI flags only very bullish or bearish moments</li><li>Net flow of known wallets, last 30 s</li></ul>
+   <span class="go">Go live</span>
+  </a>
+ </div>
+</section>
+
+<section id="detection">
+ <div class="eyebrow">How wallet detection works</div>
+ <h2>Not “bought the same tokens”.<br>Evidence, weighed per second.</h2>
+ <p class="sub">Most tools group wallets that buy the same coins. In memecoins everyone buys the same coins. MemeQuant asks a sharper question: how unlikely is it that two wallets hit the same seconds again and again by chance?</p>
+ <div class="model">
+  <div class="step"><span class="n">01 · Remove noise</span><h3>Bots and copy traders first</h3>
+   <p>Wallets in more than 250 sampled tokens are bots. A wallet that enters after the same leader on at least 80% of shared tokens, 2–60 s later, is a copy trader, not a teammate.</p>
+   <div class="f">D = (ahead − behind) / |S| ≥ 0.8 <span class="c">&nbsp;·&nbsp; S = shared tokens</span></div></div>
+  <div class="step"><span class="n">02 · Chance baseline</span><h3>How crowded was that second?</h3>
+   <p>For each token and moment we count how many other buyers landed within ±2 s. A snipe at launch is crowded and proves little. The same second in a quiet minute is rare.</p>
+   <div class="f"><var>p</var><sub>m</sub> = (<var>c</var><sub>m</sub> + 1) / (<var>n</var><sub>m</sub> + 1)</div></div>
+  <div class="step"><span class="n">03 · Evidence</span><h3>Log-likelihood ratio per pair</h3>
+   <p>Every shared token adds or removes evidence. Same-time exits count too, and similar buy sizes add a small bonus.</p>
+   <div class="f">co-entry &nbsp;&nbsp;&nbsp;&nbsp;ln(<var>q</var> / <var>p</var><sub>m</sub>) <span class="c">&nbsp;q = 0.8</span><br>no co-entry ln((1 − <var>q</var>) / (1 − <var>p</var><sub>m</sub>))<br>size &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ln(σ₀/σ₁) − <var>d</var>²/2σ₁² + <var>d</var>²/2σ₀²</div></div>
+  <div class="step"><span class="n">04 · Decision</span><h3>Probability, then clusters</h3>
+   <p>Evidence becomes a probability with a strict prior of 1 in 1,000. Wallets linked at P ≥ 50% form a cluster. A fresh wallet joins as “likely” when its entries match a cluster as a whole.</p>
+   <div class="f">P = 1 / (1 + e<sup>−(LLR + ln(π / (1 − π)))</sup>) <span class="c">&nbsp;π = 0.001</span></div></div>
+ </div>
+ <div class="check">
+  <div><h3>Tested on tokens the model never saw.</h3><p>We fit the model on the earliest 70% of tokens and checked the newest 30%. When two clustered wallets bought the same new token, they entered within ±2 s <b data-f="clusterRate" style="color:#fff">82%</b> of the time. Unrelated wallets did so <b data-f="baseRate" style="color:#fff">14%</b> of the time. The usual “same tokens” rule reaches <b data-f="oldRate" style="color:#fff">39%</b>.</p></div>
+  <div class="rates">
+   <div class="rate"><small>MemeQuant clusters <b data-f="clusterRate">82%</b></small><div><i data-w="clusterRate" style="width:82%;background:var(--org)"></i></div></div>
+   <div class="rate"><small>Shared-token overlap rule <b data-f="oldRate">39%</b></small><div><i data-w="oldRate" style="width:39%;background:#5f7a68"></i></div></div>
+   <div class="rate"><small>Unrelated wallet pairs <b data-f="baseRate">14%</b></small><div><i data-w="baseRate" style="width:14%;background:#3a4a3f"></i></div></div>
+  </div>
+ </div>
+</section>
+
+<section id="candles">
+ <div class="eyebrow">Reading the chart</div>
+ <h2>Candles that tell you who moved the price.</h2>
+ <p class="sub">A green candle can be real demand or one cluster passing tokens around. MemeQuant colors each candle by how much of its volume comes from wallets we already know, and an AI badge appears only when a strong move is likely.</p>
+ <div class="candles">
+  <div class="chart">
+   <span class="ai">▲ Very bullish · 62%</span>
+   <svg viewBox="0 0 400 200" aria-label="Example chart">
+    <g stroke-width="1.5">
+     <line x1="30" y1="150" x2="30" y2="182" stroke="#2fbf86"/><rect x="24" y="156" width="12" height="20" fill="#2fbf86"/>
+     <line x1="60" y1="132" x2="60" y2="162" stroke="#2fbf86"/><rect x="54" y="138" width="12" height="18" fill="#2fbf86"/>
+     <line x1="90" y1="128" x2="90" y2="150" stroke="#ef5b5b"/><rect x="84" y="134" width="12" height="10" fill="#ef5b5b"/>
+     <line x1="120" y1="96" x2="120" y2="140" stroke="#f2f2f2"/><rect x="114" y="102" width="12" height="32" fill="#f2f2f2"/>
+     <line x1="150" y1="66" x2="150" y2="108" stroke="#f2f2f2"/><rect x="144" y="72" width="12" height="30" fill="#f2f2f2"/>
+     <line x1="180" y1="50" x2="180" y2="80" stroke="#2fbf86"/><rect x="174" y="56" width="12" height="18" fill="#2fbf86"/>
+     <line x1="210" y1="44" x2="210" y2="70" stroke="#ef5b5b"/><rect x="204" y="50" width="12" height="12" fill="#ef5b5b"/>
+     <line x1="240" y1="52" x2="240" y2="112" stroke="#6f747c"/><rect x="234" y="58" width="12" height="46" fill="#6f747c"/>
+     <line x1="270" y1="98" x2="270" y2="146" stroke="#6f747c"/><rect x="264" y="104" width="12" height="34" fill="#6f747c"/>
+     <line x1="300" y1="132" x2="300" y2="160" stroke="#ef5b5b"/><rect x="294" y="138" width="12" height="16" fill="#ef5b5b"/>
+     <line x1="330" y1="136" x2="330" y2="160" stroke="#2fbf86"/><rect x="324" y="142" width="12" height="12" fill="#2fbf86"/>
+     <line x1="360" y1="126" x2="360" y2="150" stroke="#2fbf86"/><rect x="354" y="132" width="12" height="14" fill="#2fbf86"/>
+    </g>
+    <g font-family="ui-monospace,Menlo,monospace" font-size="10" fill="#8d8d8d"><text x="136" y="86" text-anchor="end">cluster buys</text><text x="284" y="88">cluster exits</text></g>
+   </svg>
+  </div>
+  <div class="legend">
+   <div><i style="background:linear-gradient(#2fbf86 50%,#ef5b5b 50%)"></i><p><b>Green / red</b><span>Mostly unknown wallets. Organic buying and selling.</span></p></div>
+   <div><i style="background:#f2f2f2"></i><p><b>White</b><span>Rising candle. More than half of its volume comes from known wallets.</span></p></div>
+   <div><i style="background:#6f747c"></i><p><b>Gray</b><span>Falling candle. More than half of its volume comes from known wallets.</span></p></div>
+   <div><i style="background:#0f3a2a;border:1px solid #2fbf86"></i><p><b>AI badge</b><span>Only when the model sees over 50% odds of a &gt;1% move in the next seconds. Right about 60% of the time on unseen tokens, against a 24–32% base rate.</span></p></div>
+  </div>
+ </div>
+</section>
+
+<section id="extension">
+ <div class="eyebrow">Browser extension</div>
+ <h2>Connect Axiom in a minute.</h2>
+ <p class="sub">The extension only reads the token address from the Axiom URL and passes it to MemeQuant. No wallet connection, no login, no keys.</p>
+ <div class="steps">
+  <div class="st"><b>Download and unzip</b><span>Get the extension below and unzip it anywhere.</span></div>
+  <div class="st"><b>Load it</b><span>Open <code>chrome://extensions</code> or <code>brave://extensions</code>, enable developer mode, click “Load unpacked” and select the folder.</span></div>
+  <div class="st"><b>Open a token</b><span>Keep MemeQuant open in a tab, then open any token on axiom.trade. Axiom Live follows the chart.</span></div>
+ </div>
+ <div class="download">
+  <div><b>MemeQuant for Chrome &amp; Brave</b><small>Manifest V3 · reads axiom.trade/token URLs only</small></div>
+  <a class="btn primary" href="/extension.zip" download>Download extension</a>
+ </div>
+</section>
+
+<footer>
+ <div>
+  <a class="logo" href="/"><svg viewBox="0 0 24 18" aria-hidden="true"><path d="M5 0h4L4 18H0zM12 0h4l-5 18H7zM19 0h4l-5 18h-4z" fill="currentColor"/></svg>MemeQuant</a>
+  <p><a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener" style="text-decoration:underline">Data by CoinGecko API</a>, Solana RPC and a live Pump.fun stream. Numbers update with every rebuild of the database. Clusters are statistical evidence, not proof of common ownership. Not financial advice.</p>
+ </div>
+ <div>Built for the CoinGecko × Superteam hackathon</div>
+</footer>
+
+</div>
+<script>
+// Replace the static numbers with the latest model run.
+fetch('/model').then(r=>r.ok?r.json():null).then(m=>{
+ if(!m||!m.fake)return;
+ const f=new Intl.NumberFormat('en-US'),p=x=>Math.round(100*x)+'%',v=m.fake.volume,val=m.validation||{};
+ const set={fakePct:p(1-(v.other||0)),domPct:p(m.fake.dominated/m.fake.tokens),cluster:p(v.cluster||0),bot:p(v.bot||0),copy:p(v.copy||0),likely:p(v.likely||0),other:p(v.other||0),
+  tokens:f.format(m.fake.tokens),wallets:f.format(m.wallets),clusters:f.format(m.clusters)};
+ if(val.clusterRate){Object.assign(set,{clusterRate:p(val.clusterRate),baseRate:p(val.baseRate),oldRate:p(val.oldRate),lift:(val.clusterRate/val.baseRate).toFixed(1)+'×'})}
+ document.querySelectorAll('[data-f]').forEach(e=>{if(set[e.dataset.f])e.textContent=set[e.dataset.f]});
+ document.querySelectorAll('[data-w]').forEach(e=>{const x=val[e.dataset.w];if(x)e.style.width=100*x+'%'});
+ const order=['cluster','bot','copy','likely','other'];
+ document.querySelectorAll('#bar i').forEach((e,i)=>e.style.width=100*(v[order[i]]||0)+'%');
+}).catch(()=>{});
+fetch('/crimed').then(r=>r.ok?r.json():null).then(c=>{if(c&&c.total)document.querySelectorAll('[data-c=crimed]').forEach(e=>e.textContent=Math.round(100*c.crimed/c.total)+'%')}).catch(()=>{});
+</script>
+</body>
+</html>

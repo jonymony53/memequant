@@ -1,0 +1,188 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MemeQuant · Pump.fun</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090909;color:#efefef;font:14px Inter,-apple-system,BlinkMacSystemFont,Arial,sans-serif;--line:#292929;--muted:#a1a1a1;--mono:'SFMono-Regular',Consolas,monospace}
+main{max-width:1750px;margin:auto;padding:0 3vw 40px}header,.row,.summary,nav{display:flex;align-items:center;justify-content:space-between;gap:12px}header{height:74px;border-bottom:1px solid var(--line)}.logo{font-size:21px;font-weight:650;letter-spacing:-1px}.logo i{display:inline-block;width:25px;height:18px;background:repeating-linear-gradient(90deg,white 0 5px,transparent 5px 9px);transform:skew(-22deg);vertical-align:-1px;margin-right:10px}small,.muted,p{color:var(--muted);font-size:12px;line-height:1.55}h1{font-size:30px;letter-spacing:-1px;margin:0 0 6px}h2{font-size:15px;letter-spacing:-.3px;margin:0}nav{padding:27px 0 20px;flex-wrap:wrap}
+button,input,select{background:#161616;color:inherit;border:1px solid #333;border-radius:6px;padding:9px 11px;font:inherit;max-width:100%}button,select{cursor:pointer}button:hover,tr:hover{background:#272727}button:disabled{opacity:.3;cursor:default}input{width:100%;font-size:13px}a{color:inherit;text-underline-offset:3px}a:hover{color:white}button:focus-visible,input:focus-visible{outline:2px solid white}.grid{display:grid;grid-template-columns:255px minmax(0,1fr) 236px;gap:12px}
+section,aside{background:#111;border:1px solid var(--line);border-radius:10px;overflow:hidden;min-width:0}.pad{padding:16px}.box{display:flex;flex-direction:column;max-height:610px}.box .pad{display:grid;gap:12px}.list{overflow:auto;flex:1;scrollbar-width:thin;scrollbar-color:#444 transparent}.entry{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid #222;border-radius:0;padding:13px 15px}.entry.active{background:#e8e8e8;color:#101010}.entry.active small{color:#494949}.entry small{display:block;margin-top:5px}.mono,td,b,.entry{font:13px var(--mono);font-variant-numeric:tabular-nums}.summary{justify-content:flex-start;gap:24px;padding-top:14px;flex-wrap:wrap}.summary b{display:block;font-size:19px;margin-top:4px}.switch{display:flex;gap:3px;background:#1a1a1a;border-radius:7px;padding:3px}.switch button{border:0;font-size:12px}.switch .active{color:#111;background:#e6e6e6}.chart{padding:18px;min-height:500px}svg{display:block;width:100%;margin-top:8px}svg text{font:11px var(--mono);fill:#aaa}svg g{cursor:pointer}svg g:hover path,svg g:focus path{stroke:white;stroke-width:2}.legend{display:flex;gap:16px;font-size:12px;color:#bbb}.buy{color:#b4e1ce}.sell{color:#f3ad9f}.below{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.scroll{overflow:auto;max-height:404px}table{width:100%;text-align:left;white-space:nowrap;border-collapse:collapse}th,td{padding:12px 15px;border-top:1px solid var(--line);text-align:right}th{color:#aaa;font-size:11px;font-weight:500;position:sticky;top:0;background:#151515}th:first-child,td:first-child{text-align:left}td button{padding:0;background:none;border:0;font:inherit;text-decoration:underline;text-underline-offset:4px}.bar{height:3px;background:#393939;margin-top:5px}.bar div{height:100%;background:#ddd}footer{margin-top:18px;color:#999;font-size:12px;line-height:1.6}#readout{border-top:1px solid var(--line);padding:12px 0 0;min-height:46px;font:12px/1.6 var(--mono);overflow-wrap:anywhere}#coverage{margin:6px 0 0}.box select{font-size:12px}#chartArea{overflow:auto}#chartArea svg{min-width:490px}.heading{flex-wrap:wrap}#walletLink{font:13px var(--mono)}@media(max-width:1150px){.grid{grid-template-columns:216px minmax(0,1fr)}.grid aside:last-child{grid-column:1/-1;max-height:230px}.grid aside:last-child .list{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}.below{grid-template-columns:1fr}}@media(max-width:760px){.grid{display:flex;flex-direction:column}.box{max-height:256px}.chart{min-height:0;padding:12px}.summary{gap:12px}.summary b{font-size:15px}header{height:60px}nav{padding:15px 0}.row{flex-wrap:wrap}.logo{font-size:18px}h1{font-size:24px}}
+</style>
+<main>
+<header><div class="logo"><i></i>MemeQuant</div><span class="mono">Pump.fun &nbsp; / &nbsp; Solana</span></header>
+<nav><div><h1>Wallet-Analyse</h1><p id="coverage"></p></div><div class="switch"><button id="recent">CoinGecko · Trades</button><button id="early">Bitquery · Erstkäufe</button></div></nav>
+<div class="grid">
+<aside class="box"><div class="pad"><div class="row"><h2>Wallets</h2><small id="wc"></small></div><input id="search" placeholder="Adresse suchen" aria-label="Wallet suchen"><select id="sort" aria-label="Wallets sortieren"><option value="focus">Beobachtete Gruppe zuerst</option><option value="size">Meiste Mints</option><option value="usd">Höchstes Kaufvolumen</option><option value="count">Meiste Käufe</option></select></div><div class="list" id="wallets"></div></aside>
+<section class="chart"><div class="row heading"><h2 id="mint"></h2><div class="legend" id="legend"></div></div><div class="summary" id="stats"></div><div id="chartArea"></div><div id="readout"></div><small id="note"></small></section>
+<aside class="box"><div class="pad"><div class="row"><h2>Tokens der Wallet</h2><small id="tc"></small></div><input id="filter" placeholder="Mint suchen" aria-label="Mint suchen"><select id="tokenSort" aria-label="Tokens sortieren"><option value="shared">Meiste Wallets</option><option value="latest">Neuester Eintrag</option><option value="volume">Kaufvolumen der Wallet</option></select></div><div id="tokens" class="list"></div></aside>
+</div>
+<div class="below"><section><div class="pad"><div class="row"><h2>Gemeinsame Tokens</h2><div id="walletLink"></div></div><p id="basis"></p></div><div class="scroll"><table><thead><tr><th>Wallet</th><th>Gemeinsam</th><th>Übereinstimmung</th><th>Später ≤ 30 s</th></tr></thead><tbody id="peers"></tbody></table></div></section>
+<section><div class="pad row"><h2 id="tradeTitle"></h2><small>UTC · USD</small></div><div class="scroll"><table><thead id="cols"></thead><tbody id="trades"></tbody></table></div></section></div>
+<footer id="source"></footer>
+</main>
+<script>
+const data=DATA_HERE;
+const el=id=>document.getElementById(id);
+const short=a=>a.slice(0,5)+'…'+a.slice(-4);
+const fmt=n=>n.toLocaleString('de-DE');
+const usd=n=>n==null?'–':n.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' $';
+const utc=t=>new Date(t*1000).toISOString();
+const clock=t=>utc(t).slice(11,19);
+const day=t=>utc(t).slice(8,10)+'.'+utc(t).slice(5,7)+'.';
+const link=(type,a,label)=>'<a target="_blank" rel="noopener" title="'+a+'" href="https://solscan.io/'+type+'/'+a+'">'+label+' ↗</a>';
+const group=data.group;
+function name(w){return (group.includes(w)?'ABCD'[group.indexOf(w)]+' · ':'')+short(w)}
+let early=false, wallet=group[0], mint='', byWallet, byMint, ranking, chartRows=[];
+function add(map,key,init){if(!map.has(key))map.set(key,init());return map.get(key)}
+function load(mode){
+ early=mode;
+ byWallet=new Map();byMint=new Map();
+ function record(w,m,t,kind,amount,price,hash,n){
+  const item=add(byWallet,w,()=>({w,coins:new Map(),usd:0,count:0}));
+  const coin=add(item.coins,m,()=>({m,first:Infinity,last:0,volume:0}));
+  if(kind==='buy'){
+   coin.first=Math.min(t,coin.first); coin.volume+=amount??0; item.usd+=amount??0;item.count+=n;
+  }
+  coin.last=Math.max(t,coin.last);
+  const pool=add(byMint,m,()=>({rows:[],owners:new Set()}));
+  pool.rows.push({w,t,kind,amount,price:price&&data.supply[m]?price*data.supply[m].supply:null,hash,n});pool.owners.add(w);
+ }
+ if(early){
+  for(const [w,m,t,n,usd] of data.buys)record(data.wallets[w],data.tokens[m],t,'buy',usd,null,null,n);
+ }else for(const r of data.trades)record(...r);
+ ranking=Array.from(byWallet.values());
+ if(!byWallet.has(wallet))wallet=group[0];
+ el('early').classList.toggle('active',early);el('recent').classList.toggle('active',!early);
+ el('coverage').textContent=early?'18.11.2026 · 00:00–04:00 UTC · '+fmt(data.buys.reduce((n,r)=>n+r[3],0))+' Käufe':fmt(data.trades.length)+' Pump.fun-Einträge · '+fmt(byWallet.size)+' Wallets · '+fmt(byMint.size)+' Mints';
+ el('source').textContent=early?'Bitquery · Pump.fun Bonding Curve · Zusammenfassung je Wallet, Mint, Zahlungswährung und UTC-Stunde. Die Übereinstimmung ist der Anteil gemeinsamer Mints an der Vereinigungsmenge.':'CoinGecko · Unterschiedlich lange Ausschnitte je Wallet. Die Übereinstimmung zählt gemeinsame Mints aus Käufen und Verkäufen geteilt durch alle unterschiedlichen Mints beider Wallets. Die Zeitvergleiche berücksichtigen nur beobachtete Käufe.';
+ el('search').value='';selectWallet(wallet);
+}
+function options(target,items,active,label,action){
+ const list=el(target);list.replaceChildren();
+ for(const x of items.slice(0,150)){
+  const b=document.createElement('button');b.className='entry'+(x===active?' active':'');b.innerHTML=label(x);b.onclick=()=>action(x);list.append(b);
+ }
+ if(!items.length)list.textContent='Keine Treffer';
+ if(items.length>150){const p=document.createElement('p');p.className='pad';p.textContent='Erste 150 Treffer · Suche eingrenzen';list.append(p)}
+}
+function drawWallets(){
+ const sort=el('sort').value;
+ const order=x=>sort==='usd'?x.usd:sort==='count'?x.count:sort==='focus'&&group.includes(x.w)?1e6-group.indexOf(x.w):x.coins.size;
+ const q=el('search').value.trim();
+ const items=ranking.filter(x=>x.w.includes(q)).sort((a,b)=>order(b)-order(a)||b.usd-a.usd);
+ el('wc').textContent=fmt(items.length);
+ options('wallets',items,byWallet.get(wallet),x=>name(x.w)+'<small>'+x.coins.size+' Mints · '+usd(x.usd)+'</small>',x=>selectWallet(x.w));
+}
+function drawTokens(reset=false){
+ const sort=el('tokenSort').value;
+ const q=el('filter').value.trim();
+ const score=c=>sort==='latest'?c.last:sort==='volume'?c.volume:byMint.get(c.m).owners.size;
+ const items=[...byWallet.get(wallet).coins.values()].filter(c=>c.m.includes(q)).sort((a,b)=>score(b)-score(a)||b.last-a.last);
+ if(reset&&items.length)mint=items[0].m;
+ el('tc').textContent=items.length;
+ options('tokens',items,byWallet.get(wallet).coins.get(mint),c=>short(c.m)+'<small>'+byMint.get(c.m).owners.size+' Wallets · '+usd(c.volume)+'</small>',c=>{mint=c.m;drawTokens();chart()});
+}
+function selectWallet(w){
+ wallet=w;el('filter').value='';drawWallets();drawTokens(true);chart();compare();
+}
+function compare(){
+ const a=byWallet.get(wallet), counts=new Map();
+ for(const c of a.coins.values()){
+  for(const other of byMint.get(c.m).owners){
+   if(other===wallet)continue;
+   const p=add(counts,other,()=>({other,n:0,late:0,both:0}));
+   p.n++;
+   const lag=byWallet.get(other).coins.get(c.m).first-c.first;
+   if(Number.isFinite(lag)){p.both++;if(lag>0&&lag<=30)p.late++}
+  }
+ }
+ const peers=[...counts.values()];
+ for(const p of peers)p.score=p.n/(a.coins.size+byWallet.get(p.other).coins.size-p.n);
+ peers.sort((x,y)=>y.n-x.n||y.score-x.score);
+ el('walletLink').innerHTML=link('account',wallet,name(wallet));
+ el('basis').textContent=fmt(a.count)+' Käufe · '+usd(a.usd)+' · '+fmt(a.coins.size)+' Mints. Letzte Spalte: Wie oft kaufte die andere Wallet 1–30 s später?'+(peers.length>100?' Top 100 von '+fmt(peers.length)+'.':'');
+ el('peers').innerHTML=peers.slice(0,100).map(p=>'<tr><td><button data-w="'+p.other+'">'+name(p.other)+'</button></td><td>'+p.n+'</td><td>'+Math.round(p.score*100)+' %<div class="bar"><div style="width:'+p.score*100+'%"></div></div></td><td>'+(p.both?p.late+' / '+p.both:'–')+'</td></tr>').join('')||'<tr><td colspan="4">Keine Überschneidungen im Ausschnitt</td></tr>';
+}
+function describe(r){
+ el('readout').innerHTML=day(r.t)+' '+clock(r.t)+' UTC · '+name(r.w)+' · '+(early?'Erstkauf im Fenster':r.kind==='buy'?'Kauf':'Verkauf')+' · '+usd(r.amount)+(early?' gesamt':(r.price?' · '+r.price.toPrecision(5)+' USD':'')+' · '+link('tx',r.hash,'Transaktion'));
+}
+function chart(){
+ const pool=byMint.get(mint);
+ const ordered=pool.rows.slice().sort((a,b)=>a.t-b.t);
+ let rows=ordered;
+ if(early){
+  const first=new Map();
+  for(const r of ordered){
+   const item=add(first,r.w,()=>({...r,n:0,amount:0}));
+   item.amount+=r.amount;item.n+=r.n;
+  }
+  rows=[...first.values()];
+ }
+ chartRows=rows;
+ const participants=[...new Set([wallet,...group.filter(w=>pool.owners.has(w)),...rows.map(r=>r.w)])].slice(0,6);
+ const start=rows[0].t,end=rows.at(-1).t;
+ const buys=rows.filter(r=>r.kind==='buy').reduce((n,r)=>n+r.n,0);
+ el('mint').innerHTML=link('token',mint,short(mint))+' <small> · '+day(start)+(day(end)!==day(start)?' – '+day(end):'')+'</small>';
+ el('legend').innerHTML=early?'Erstkauf je Wallet':'<span class="buy">▲ Kauf</span><span class="sell">▼ Verkauf</span>';
+ const stats=[['Wallets',pool.owners.size],['Käufe',buys],early?['Kaufvolumen',usd(rows.reduce((n,r)=>n+r.amount,0))]:['Verkäufe',rows.length-buys],['Zeitspanne',fmt(end-start)+' s']];
+ el('stats').innerHTML=stats.map(([k,v])=>'<div><small>'+k+'</small><b>'+v+'</b></div>').join('');
+ const x=t=>end===start?365:92+590*(t-start)/(end-start);
+ const prices=rows.map(r=>r.price).filter(p=>p>0);
+ if(!prices.length)prices.push(0);
+ const low=Math.min(...prices),high=Math.max(...prices);
+ const labels=early?'Kumulierte Erstkäufer':!data.supply[mint]?'Keine Supply verfügbar':(data.supply[mint].basis.includes('FDV')?'FDV':'MC')+' ≈ USD · Supply-Snapshot';
+ let svg='<text x="8" y="24">'+labels+'</text>';
+ for(let i=0;i<5;i++){
+  const y=49+i*39;
+  const val=early?Math.round(rows.length*(1-i/4)):(high-(high-low)*i/4).toLocaleString('de-DE',{maximumSignificantDigits:5});
+  if(early&&rows.length<4&&i>0&&i<4)continue;
+  if(!early&&(!data.supply[mint]||high===low&&i!==2))continue;
+  svg+='<path stroke="#313131" d="M92 '+y+'H682"/><text x="82" y="'+(y+4)+'" text-anchor="end">'+val+'</text>';
+ }
+ const ticks=Math.min(4,end-start);
+ for(let i=0;i<=ticks;i++){
+  const t=start+Math.round((end-start)*i/(ticks||1));
+  svg+='<path stroke="#242424" stroke-dasharray="3 4" d="M'+x(t)+' 43 V'+(253+participants.length*27)+'"/><text x="'+x(t)+'" y="230" text-anchor="middle">'+clock(t)+'</text>';
+ }
+ participants.forEach((w,i)=>{
+  const y=262+i*27;
+  svg+='<text x="5" y="'+(y+4)+'">'+(group.includes(w)?'ABCD'[group.indexOf(w)]+' · ':'')+w.slice(0,6)+'</text><path stroke="#343434" d="M92 '+y+'H682"/>';
+ });
+ if(early){
+  let path='M92 205';
+  rows.forEach((r,i)=>path+=' H'+x(r.t)+' V'+(205-156*(i+1)/rows.length));
+  svg+='<path fill="none" stroke="#dedede" stroke-width="1.7" d="'+path+'"/>';
+ }
+ const stacks=new Map();
+ rows.forEach((r,i)=>{
+  const pos=x(r.t),lane=participants.indexOf(r.w),key=r.w+r.t;
+  const stack=stacks.get(key)||0;stacks.set(key,stack+1);
+  const color=early?'#ddd':r.kind==='buy'?'#b4e1ce':'#f3ad9f';
+  const mark=y=>'<path transform="translate('+pos+' '+y+') rotate('+(r.kind==='buy'?0:180)+')" stroke="#101010" fill="'+color+'" d="M0 -7L7 5H-7Z"/>';
+  svg+='<g data-i="'+i+'">';
+  if(!early&&r.price)svg+=mark(high===low?127:205-156*(r.price-low)/(high-low));
+  if(lane>=0)svg+=mark(262+lane*27+(stack%2?7:0));
+  svg+='</g>';
+ });
+ el('chartArea').innerHTML='<svg role="img" aria-label="'+labels+'" viewBox="0 0 720 '+(264+participants.length*27)+'">'+svg+'</svg>';
+ describe(rows.find(r=>r.w===wallet));
+ el('note').textContent=(early?'Kurve aller Erstkäufer · Spuren der Auswahl und bis zu fünf weiterer Wallets.':'Einzelne Swaps der erfassten Wallets. Zeitgleiche Marker können sich überlagern. Alle Einträge stehen in der Tabelle.')+(data.creators[mint]?' Creator: '+data.creators[mint].creator:'');
+ el('tradeTitle').textContent=early?'Erstkäufe und Gesamtvolumen':'Trades der ausgewählten Mint';
+ el('cols').innerHTML='<tr><th>Wallet</th><th>Zeit</th><th>'+(early?'Käufe':'Seite')+'</th><th>USD</th></tr>';
+ el('trades').innerHTML=rows.map((r,i)=>'<tr data-i="'+i+'"><td><button data-w="'+r.w+'">'+name(r.w)+'</button></td><td>'+(day(start)!==day(end)?day(r.t)+' ':'')+(early?clock(r.t):link('tx',r.hash,clock(r.t)))+'</td><td class="'+r.kind+'">'+(early?r.n:r.kind==='buy'?'Kauf':'Verkauf')+'</td><td>'+usd(r.amount)+'</td></tr>').join('');
+}
+for(const id of ['trades','chartArea']){
+ const inspect=e=>{const target=e.target.closest('[data-i]');if(target)describe(chartRows[+target.dataset.i])};
+ el(id).onmouseover=inspect;el(id).onclick=inspect;
+}
+document.addEventListener('click',e=>{
+ const w=e.target.dataset.w;
+ if(w){
+  const previous=mint;
+  el('search').value='';selectWallet(w);
+  if(byWallet.get(w).coins.has(previous)){mint=previous;drawTokens();chart()}
+ }
+});
+el('early').onclick=()=>load(true);el('recent').onclick=()=>load(false);
+el('search').oninput=el('sort').onchange=drawWallets;
+el('filter').oninput=el('tokenSort').onchange=()=>drawTokens();
+load(false);
+</script></html>

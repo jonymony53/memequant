@@ -1,0 +1,8 @@
+.env
+*.sqlite
+*.sqlite-*
+*.log
+*.lock
+*.next
+__pycache__/
+training/*.sqlite*

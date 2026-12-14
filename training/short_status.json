@@ -1,0 +1,1 @@
+{"at": 1797280857, "latest": 1797280811, "train": 15390, "test": 379, "tokens": 92, "promoted": false, "reference": {"brier": 0.6340762581294846, "closeMAE": 0.07560798860272629, "flatMAE": 0.0735858146791337}, "candidate": {"brier": 0.6339209527243801, "closeMAE": 0.07606255259780974, "flatMAE": 0.0735858146791337}}

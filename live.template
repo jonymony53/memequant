@@ -1,0 +1,226 @@
+<!doctype html><html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MemeQuant</title><link rel="icon" href="/logo.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090909;color:#f2f2f2;font:14px Inter,-apple-system,BlinkMacSystemFont,Arial,sans-serif;--line:#303030;--dim:#a4a4a4;--mono:'SFMono-Regular',Consolas,monospace}
+main{width:min(1550px,94%);margin:auto}header,.row,.actions,.tabs,.stats,.labels{display:flex;align-items:center;gap:12px}header,.row,.actions,.stats{justify-content:space-between}header{height:70px;border-bottom:1px solid var(--line);margin-bottom:30px}.logo{font-size:21px;font-weight:650;letter-spacing:-1px}.logo i{display:inline-block;width:25px;height:18px;background:repeating-linear-gradient(90deg,white 0 5px,transparent 5px 9px);transform:skew(-22deg);vertical-align:-1px;margin-right:10px}a{color:inherit;text-underline-offset:3px}header a{text-decoration:none}h1{font-size:clamp(28px,3vw,42px);letter-spacing:-1.6px;margin:0 0 8px}h2{font-size:17px;margin:0;letter-spacing:-.4px}small,p,summary,.dim{font-size:12px;color:var(--dim);line-height:1.55}small{display:block}button,select,input{font:inherit;background:#141414;color:inherit;border:1px solid #333;border-radius:6px;padding:10px 12px;max-width:100%}button,select,summary{cursor:pointer}button:hover,select:hover{background:#242424}button:focus-visible{outline:2px solid #ddd}button:disabled{opacity:.35}button.active{background:#eee;color:#101010}button.flat{padding:0;border:0;background:none;text-decoration:underline;text-underline-offset:4px}code,.num,.money,td,.metric{font-family:var(--mono);font-variant-numeric:tabular-nums}.tabs{gap:4px}.actions,.row,.labels{flex-wrap:wrap}.actions{margin:22px 0 14px}.actions input{min-width:245px}.actions select,.actions button,.actions input{font-size:13px}.stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:22px 0;padding:16px 0;gap:22px;flex-wrap:wrap}.stats b{font:20px var(--mono);display:block;margin-top:6px}.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(345px,100%),1fr));gap:13px}.card,section{background:#121212;border:1px solid #303030;border-radius:10px;overflow:hidden}.card{padding:18px;text-align:left;transition:border-color .15s}.card:hover{background:#171717;border-color:#747474}.card .row{flex-wrap:nowrap}.card strong{overflow-wrap:anywhere;font:600 15px var(--mono)}.card .money{font-size:24px;letter-spacing:-1px;margin:5px 0}.card svg{width:37%;height:55px}.positive{color:#abe3cb}.negative{color:#f1aa9f}.card .grid{margin:16px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;border-top:1px solid #303030;border-bottom:1px solid #303030;padding:13px 0}.metric{display:block;margin-top:5px;font-size:13px}.card .sub{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}.pill{overflow-wrap:anywhere;font:11px var(--mono);padding:5px 7px;background:#232323;border-radius:4px;color:#d4d4d4}.identity{display:flex;align-items:center;gap:10px;margin-bottom:19px}.ident{width:30px;height:30px;display:grid;grid-template-columns:repeat(5,1fr);gap:1px;flex-shrink:0}.ident i{background:#ddd}.ident i.off{background:#333}.pages{display:flex;justify-content:center;align-items:center;gap:14px;margin:20px}.panel{display:grid;grid-template-columns:290px minmax(0,1fr);gap:14px;margin-bottom:16px}.pad{padding:16px}.list{overflow:auto;max-height:510px}.token{width:100%;border:0;border-top:1px solid #2c2c2c;border-radius:0;text-align:left;padding:13px}.token.selected{background:#292929;box-shadow:inset 3px 0 #ddd}.token b{overflow:hidden;text-overflow:ellipsis;max-width:130px;white-space:nowrap}.token input{width:100%}.token small{font-size:11px;margin-top:4px}#chart{height:360px;margin:12px 0}.scroll{overflow:auto;max-height:380px}section{margin-bottom:14px}.panel section{margin:0}table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:right;font-size:12px}th,td{padding:12px;border-top:1px solid #303030}th{position:sticky;top:0;background:#191919;color:#bfbfbf;font-weight:500;z-index:1}th:first-child,td:first-child{text-align:left}tbody tr:hover{background:#1b1b1b}.labels button{padding:6px;font:11px var(--mono)}.labels button.mute{opacity:.45}#markerList{max-height:100px;overflow:auto}#chartInfo{min-height:20px}footer{margin:22px 0 40px;line-height:1.6}details{padding:14px 0;border-top:1px solid var(--line)}[hidden]{display:none!important}.address{overflow-wrap:anywhere}#tokenSearch{width:100%;margin-top:10px}#heading{overflow-wrap:anywhere}#goBack{margin-bottom:20px}#tokenTitle{overflow-wrap:anywhere}#tokenTitle a{font:12px var(--mono)}@media(max-width:850px){.panel{grid-template-columns:1fr}.list{max-height:215px}.actions input{min-width:0}header{font-size:12px}#chart{height:320px}.stats b{font-size:16px}.stats{justify-content:flex-start}.card{padding:14px}}
+.tileGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(315px,100%),1fr));gap:12px}
+.tile{display:block;background:#131313;border:1px solid #333;border-radius:10px;padding:15px;text-align:left;overflow:hidden;font-size:13px}
+.tile .row{gap:7px}.tile b{font:600 14px var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:65%}
+.tile .mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:15px 0 11px;padding-top:12px;border-top:1px solid var(--line)}
+.tile .mini span{font:12px var(--mono);display:block;margin-top:5px;overflow-wrap:anywhere}
+.tile .bar{height:3px;background:#303030;margin:10px 0}.tile .bar i{display:block;background:#ddd;height:100%}
+.tile small{font-size:11px}.tile.selected{border-color:white}.tile a{overflow-wrap:anywhere}
+#tokenBlock,#relations{margin:28px 0;border-bottom:1px solid #292929;padding-bottom:20px}
+#tokenBlock h2 small{display:inline;margin-left:10px}#tokenSearch{width:auto;margin:0}
+#chartArea{scroll-margin:20px}.chartControls{margin-bottom:14px}
+#outside{margin-top:14px}#outCards{max-height:430px;overflow:auto}
+summary{font-size:14px;color:#ddd;padding:12px 0}
+#subtitle .labels{max-height:94px;overflow:auto}
+@media(max-width:680px){header{flex-wrap:wrap;height:auto;padding:16px 0}.tileGrid{grid-template-columns:1fr}}
+
+.leaderBox{background:#1b1b1b;border:1px solid #373737;border-radius:7px;margin:10px 0 16px;padding:10px 12px;overflow-wrap:anywhere}
+.leaderBox.high{background:#241f16;border-color:#635338;color:#ffda8b}
+.leaderBox.high small{color:#d4be96}
+.leaderRow{display:flex;align-items:center;justify-content:space-between;gap:12px;font:13px var(--mono)}
+.leaderRow small{font:11px/1.7 Arial,sans-serif}
+.leaderRow .num{text-align:right;white-space:nowrap;flex-shrink:0}
+.leaderRow+.leaderRow{margin-top:10px;padding-top:8px;border-top:1px solid #635338}
+#leaderInfo{max-width:620px}
+#caForm{padding:10px 0 20px}#caView{overflow-wrap:anywhere}#caView summary{cursor:pointer;padding:12px 0}#caView .pad{margin:14px 0}#caView .row{flex-wrap:wrap}#caView td{white-space:nowrap}#caView .stats{flex-wrap:wrap}.alphaLine{display:grid;grid-template-columns:65px repeat(4,1fr);align-items:center;border-bottom:1px solid #333;padding:15px 0;gap:8px}.alphaLine strong{display:block;font:600 clamp(17px,2.4vw,32px) var(--mono);margin:7px 0}.alphaLine b{font:600 16px var(--mono)}#alphaWho{max-width:230px}#caBrief small{line-height:1.55}#caBrief .pad{padding:20px}#caDetails summary{font-weight:550}#caDetails summary small{font-weight:400}@media(max-width:700px){.alphaLine{grid-template-columns:1fr 1fr}.alphaLine b{grid-column:span 2}} .monitorGrid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;margin:18px 0}.monitorGrid section{min-width:0;background:#101010;border:1px solid #303030;padding:12px;border-radius:8px}#monitorChart,#tape{height:440px;margin:10px 0;overflow:auto}#tape td,#tape th{padding:7px 4px;font-size:12px}#watch .row{flex-wrap:wrap}#watchStatus{font:12px var(--mono)}#watch details{margin-top:22px;cursor:pointer}#watch:not([hidden])~#caForm,#watch:not([hidden])~#caForm+small{display:none}@media(max-width:980px){.monitorGrid{grid-template-columns:1fr}header{flex-wrap:wrap;height:auto}}
+body:has(#watch:not([hidden])) main{width:96%;max-width:1920px}
+body:has(#watch:not([hidden])) header{height:52px;margin-bottom:16px}
+#watchTitle{font-size:24px;margin:0}#watchStatus{margin-left:auto}#bridgeNote:empty{display:none}
+#watch .row{justify-content:flex-start;gap:12px}
+#watch button,#watch select{padding:6px 9px;font-size:12px;background:#141517;color:#ccc;border-color:#323336}
+#watch #switchMint{font:12px var(--mono);color:#aaa}
+#watch #liveStats{display:grid;grid-template-columns:repeat(5,1fr);margin:14px 0 8px;gap:0;border:1px solid #252628;border-radius:6px;background:#101113}
+#watch #liveStats>div{background:transparent;border:0;border-right:1px solid #252628;border-radius:0;padding:10px 16px}
+#watch #liveStats b{font:600 19px var(--mono);display:block;margin:3px 0 0}
+#watch #liveStats small{font-size:11px;letter-spacing:.25px}
+#flowText,#flowText+a,#liveHold,#barInfo{font-size:12px;font-weight:400;color:#aaa}
+#flowText+a{margin-left:auto}#liveHold{margin:8px 0}
+#watch .monitorGrid{grid-template-columns:minmax(0,1fr) 315px;gap:10px;margin:10px 0}
+#watch .monitorGrid section{background:#0d0e10;border:1px solid #27282a;border-radius:6px}
+#watchPrice{font:600 18px var(--mono)}
+#monitorChart,#tape{height:clamp(355px,51vh,750px);margin:8px 0}
+#tape td,#tape th{font:12px var(--mono);padding:7px 3px}
+#tape td:last-child{text-align:right}#tape a{text-decoration:none}#tape a:hover{text-decoration:underline}
+#barInfo{font:12px var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;height:20px}
+#snapLive{margin-left:auto}#whoLive{max-width:155px}
+#watchFoot{display:inline}#watchFoot+p{display:inline;margin-left:12px}#watchFoot+p small{display:inline}
+@media(max-width:970px){#watch .monitorGrid{grid-template-columns:1fr}#watch #liveStats{grid-template-columns:repeat(2,1fr)}body:has(#watch:not([hidden])) header{height:auto}}
+
+#monitorChart{position:relative;isolation:isolate}
+.fpLayer{position:absolute;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+#watch button.fpTag{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;font:600 10px var(--mono);letter-spacing:-.25px;padding:3px 5px;line-height:12px;border-radius:4px;white-space:nowrap;box-shadow:0 1px 5px #0009}
+#watch button.fpBuy{background:#113829;color:#9cf3ca;border:1px solid #398966}
+#watch button.fpSell{background:#441e27;color:#ffabae;border:1px solid #a34a55}
+#watch button.fpDot{width:7px;height:7px;padding:0;border-radius:50%;background:currentColor}
+#watch button.fpTag:hover{z-index:12;outline:1px solid currentColor}
+#watch button.fpTrade{background:transparent;padding:0;border:none;text-align:left;font:12px var(--mono);max-width:145px;overflow:hidden;text-overflow:ellipsis}
+#watch button.fpTrade:hover{text-decoration:underline}
+#fpPanel{height:clamp(395px,55vh,810px);overflow:auto;font-size:12px}
+#fpPanel h2{margin:14px 0 8px}#fpPanel small{margin:8px 0}
+#fpPanel .row{justify-content:space-between}
+#fpPanel td,#fpPanel th{padding:8px 4px;font-size:11px}
+.fpChoices{display:flex;flex-wrap:wrap;gap:4px;max-height:105px;overflow:auto;margin-top:8px}
+#watch .fpChoices button{font:11px var(--mono);padding:5px}
+#watch .fpChoices .fpActive{border-color:currentColor}
+#watch .fpChoices .positive{color:#8fdbb5}#watch .fpChoices .negative{color:#f19797}
+#watch #tape[hidden],#watch #fpPanel[hidden]{display:none}
+@media(min-width:1050px){#watch .monitorGrid{grid-template-columns:minmax(0,1fr) 350px}}
+.fpSummary{background:#17191c;border:1px solid #303336;border-radius:6px;padding:12px;margin:12px 0;font-variant-numeric:tabular-nums}.fpSummary strong{font-size:17px}.fpSummary p{color:#ddd;margin:8px 0}.fpMeter{position:relative;background:#35383c;height:5px;margin:12px 0}.fpMeter i{display:block;height:100%;background:#e8ebee}.fpMeter:after{content:"";position:absolute;left:50%;top:-3px;height:11px;width:2px;background:#888;border:1px solid #111}
+#ofView{min-width:0;margin:10px 0;font:11px var(--mono);color:#bfC3cd}
+.ofTools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ofTools b{margin-right:auto}.ofTools em,.ofTools i{font-style:normal}.ofTools em{color:#fa909a}.ofTools i{color:#63d5ac}
+#ofGrid{display:grid;overflow-x:auto;margin:8px 0;min-height:120px}
+.ofCol{border-left:1px solid #25282e;min-width:0}
+#watch #ofGrid button{border:0;border-radius:2px;background:transparent;padding:0;font:inherit;color:inherit}
+#watch #ofGrid button:hover{outline:1px solid #fafafa;z-index:4}
+.ofPlot{height:396px;position:relative;box-sizing:border-box;padding:6px 0;background:repeating-linear-gradient(0deg,#1d2025 0 1px,transparent 1px 24px) 0 6px}
+#watch #ofGrid .ofTime{width:100%;height:26px;text-align:center;line-height:26px;background:#17191e}
+#watch #ofGrid .ofTotals{width:100%;line-height:21px;text-align:center;background:#15171a;display:block}
+.ofWick,#watch #ofGrid .ofBody{position:absolute;left:50%;transform:translateX(-50%);width:1px}
+#watch #ofGrid .ofBody{width:10px}
+#watch #ofGrid .ofQty{position:absolute;line-height:21px;width:calc(50% - 9px);font-size:11px;color:#fafafa;white-space:nowrap;overflow:hidden}
+.ofQty.sell{right:calc(50% + 8px)}.ofQty.buy{left:calc(50% + 8px)}
+.ofQty.identified{box-shadow:inset 0 -2px #e6e8ed}
+.ofAxis{position:relative;height:24px;line-height:24px;text-align:right;padding-right:6px}
+.ofAxis i{position:absolute;inset:1px auto 1px 0;background:#252e3d}
+.ofAxis span{position:relative}.ofPoc i{background:#634d25}.ofPoc span{color:#ffdc94}
+#ofRead{margin:8px 0}#watch .monitorGrid section:first-child{min-width:0}
+
+#monitorChart.ofCompact{height:clamp(235px,32vh,420px)}
+#ofView.ofCompact .ofPlot{height:180px}
+#ofView.ofCompact .ofTools{border-top:1px solid #303236;padding-top:7px}
+#ofView.ofCompact #ofGrid{margin:4px 0}
+#ofView.ofCompact #ofFlow{padding:5px 0!important}
+#ofView.ofCompact #ofRead{margin:4px 0}
+.ofRange,.ofCursor{position:absolute;top:0;bottom:26px;pointer-events:none;z-index:2}
+.ofRange{background:#a7cef60b;border-inline:1px dashed #91afcd65;border-bottom:2px solid #93aac8}
+.ofCursor{width:1px;background:#a6cafe}
+.ofCol.ofSelected{background:#24314855;outline:1px solid #96b5d5;outline-offset:-1px}
+#watch #ofGrid .ofSelected .ofTime{background:#29415c;color:#fff}
+#watch .monitorGrid:has(.ofCompact) :is(#tape,#fpPanel){height:clamp(585px,calc(32vh + 365px),805px)}
+#sim{margin:8px 0;padding:8px 12px;border:1px solid #293142;background:#10141c;border-radius:6px}#sim .row{font-size:12px;color:#b6caff}#sim .row a{margin-left:auto}#sim .stats{margin:8px 0;gap:8px}#sim .stats>div{background:transparent;padding:0;border:0}#sim .stats b{font:600 16px var(--mono)}#sim details{margin-top:5px}#sim #realPath{color:#ffd077}
+
+details.mqFilter{margin:10px 0;padding:7px 12px;border:1px solid var(--line);border-radius:7px;background:#111318;color:#ddd;font-size:12px}
+.mqFilter summary{cursor:pointer;font-weight:600;list-style:none;padding:3px 0}
+.mqFilter summary span{color:#aaa;margin-left:12px}
+.mqFilter.active summary span{color:#80e7c2}
+.mqFields{display:flex;flex-wrap:wrap;gap:10px;align-items:end;padding:10px 0 4px}
+.mqFields label{display:grid;gap:5px;color:#bfc3cc;font-size:12px}
+.mqFields input,.mqFields select,.mqFields button{box-sizing:border-box;width:150px;max-width:100%;margin:0;height:34px;padding:5px 8px;font-size:13px}
+.mqFields button{width:auto}
+tr.mqExcluded{display:none!important}
+
+header{gap:28px}header .mainnav{display:flex;gap:26px;margin-right:auto;margin-left:20px;font-size:14px}.mainnav a{color:#8d8d8d}.mainnav a:hover,.mainnav a.active{color:#f2f2f2}.mainnav a.active{text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:1px}
+.extDl{font-size:13px;border:1px solid #333;border-radius:6px;padding:7px 12px}.extDl:hover{border-color:#777}
+#bridgeState{font:11px var(--mono);color:#8d8d8d;margin-left:-16px;border:1px solid #2a2a2a;border-radius:20px;padding:3px 9px}
+#watch:not(:has(#liveStats)){border:0;background:none}#watch:not(:has(#liveStats)) #watchTitle{font-size:clamp(28px,3vw,42px);letter-spacing:-1.6px}#watch #bridgeNote{font-size:14px;color:#a8a8a8;margin:10px 0 22px}#watch #bridgeNote a{color:#f2f2f2}
+p.lead{font-size:15px;color:#a8a8a8;max-width:640px;margin:0 0 22px}
+#caIntro{padding-top:10px}#caIntro h1{margin-bottom:10px}
+@media(max-width:700px){header .mainnav{margin-left:0;gap:16px}}
+.lg{display:inline-flex;align-items:center;gap:4px;margin-right:12px;color:#c9c9c9}.lg i{display:inline-block;width:7px;height:12px;border-radius:1px}
+#aiBadge{position:absolute;top:10px;left:12px;z-index:8;padding:8px 12px;border-radius:6px;font:600 14px var(--mono);pointer-events:none;box-shadow:0 2px 12px #0008}#aiBadge small{display:block;font:11px Inter,Arial,sans-serif;opacity:.85;margin-top:2px}#aiBadge.idle{background:#111317cc;color:#8d939c;border:1px solid #2a2d33;font:500 11px var(--mono);padding:5px 9px}#aiBadge.up{background:#0f3a2a;color:#7ff5c0;border:1px solid #2fbf86}#aiBadge.down{background:#46161d;color:#ffadb5;border:1px solid #ef5b5b}
+.kpis{display:grid;grid-template-columns:1.4fr repeat(3,1fr);border:1px solid #262626;border-radius:10px;margin:16px 0 22px;overflow:hidden}.kpi{padding:18px 20px;border-left:1px solid #262626;min-width:0}.kpi:first-child{border-left:0}.kpi small{font-size:12px;color:#8d8d8d}.kpi b{display:block;font:600 26px var(--mono);margin:6px 0 4px;letter-spacing:-.8px}.kpi.big b{font-size:40px}.kpi span{font-size:12px;color:#8d8d8d;overflow-wrap:anywhere}.caTop .row{gap:14px;justify-content:flex-start}.caTop .row button{margin-left:auto}.gsupply{color:#f2f2f2;font-weight:600}@media(max-width:850px){.kpis{grid-template-columns:1fr 1fr}.kpi:nth-child(3){border-left:0}.kpi:nth-child(n+3){border-top:1px solid #262626}}
+.badge{display:inline-block;font:11px var(--mono);padding:3px 7px;border-radius:4px;border:1px solid #333;white-space:nowrap}.badge.bot{color:#aaa}.badge.copy{color:#ffcf7a;border-color:#6b5426}.badge.core{color:#fff;border-color:#777}.badge.likely{color:#9ec5ff;border-color:#2c4870;border-style:dashed}
+#caClusters section{margin:14px 0}details.cluster{border-top:1px solid #262626;padding:0}details.cluster summary{display:flex;gap:18px;flex-wrap:wrap;align-items:baseline;padding:14px 0}details.cluster table{margin-bottom:12px}
+
+.cards{grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:12px}
+.card.wc{padding:0;display:flex;flex-direction:column;background:#0f0f0f;border:1px solid #232323;border-radius:12px;transition:border-color .15s,transform .15s}
+.card.wc:hover{border-color:#555;background:#121212;transform:translateY(-1px)}
+.wcHead{display:flex;align-items:center;gap:12px;padding:18px 18px 0}
+.idn{width:34px;height:34px;border-radius:8px;background:hsl(var(--h) 25% 12%);fill:hsl(var(--h) 65% 68%);padding:5px;flex-shrink:0}
+.wcName{min-width:0}.wcName strong{display:block;font:600 15px var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wcName small{font-size:12px;color:#8d8d8d}
+.wcGo{margin-left:auto;color:#555;font-size:14px}.card.wc:hover .wcGo{color:#ddd}
+.wcBadges{display:flex;flex-wrap:wrap;gap:5px;padding:12px 18px 0;min-height:26px}
+.tag{font:11px var(--mono);color:#ffd88a;padding:3px 7px;border-radius:4px;background:#2a2415}
+.wcMain{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;padding:14px 18px 16px}
+.wcMain small{font-size:11px;color:#8d8d8d}.wcMain .money{font:600 27px var(--mono);letter-spacing:-1px;margin:3px 0 2px}
+.spark{width:44%;height:44px;flex-shrink:0}.spark line{stroke:#333;stroke-width:.6}.spark .up{fill:#2fbf86}.spark .down{fill:#ef5b5b}
+.wcStats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #1f1f1f;border-bottom:1px solid #1f1f1f}
+.wcStats div{padding:11px 0 11px 18px;border-left:1px solid #1f1f1f;min-width:0}.wcStats div:first-child{border-left:0}
+.wcStats small{font-size:11px;color:#8d8d8d}.wcStats b{display:block;font:500 13px var(--mono);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wcFoot{display:flex;align-items:center;gap:5px;flex-wrap:wrap;padding:12px 18px 16px}.wcFoot small{font-size:11px;color:#8d8d8d;margin-right:4px}
+.wcFoot .pill{background:#181818;border:1px solid #262626;color:#bbb}
+.card .idn{width:34px;height:34px}.evidence{margin:14px 0 22px}.evidence td,.evidence th{padding:8px 10px}
+
+/* ---- identity tags */
+.wtag{display:inline-block;font:500 10.5px var(--mono);padding:2px 7px;border-radius:20px;border:1px solid hsl(var(--h,0) 45% 40%);color:hsl(var(--h,0) 80% 78%);background:hsl(var(--h,0) 40% 12%);text-decoration:none!important;white-space:nowrap;vertical-align:1px;margin-left:4px;max-width:180px;overflow:hidden;text-overflow:ellipsis}
+.wtag.copy{--h:40;border-color:#6b5426;color:#ffcf7a;background:#2a2415}.wtag.bot{border-color:#5b2a2f;color:#ff9aa3;background:#2a1215}
+.wtag.big{font-size:12px;padding:4px 10px;margin:0}
+.belongs{border:1px solid #262626;border-radius:10px;padding:14px 16px;margin:8px 0 16px;display:grid;gap:10px;background:#0f0f0f}
+.belongs>b{font-size:13px;color:#8d8d8d;font-weight:500}
+.mem{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px}.mem>small{width:130px;color:#8d8d8d;font-size:12px}.mem>span{color:#bbb;font-size:12px}
+#leaderInfo{max-width:none}
+/* ---- Axiom Live */
+#watch .row:first-child{align-items:center}
+#watchTitle{font-size:28px!important;letter-spacing:-1px}
+#watchStatus{font:12px var(--mono);color:#8d8d8d;border:1px solid #262626;border-radius:20px;padding:4px 10px}
+#watch #liveStats{background:#0f0f0f!important;border:1px solid #222!important;border-radius:10px!important;margin:16px 0 10px!important}
+#watch #liveStats>div{padding:14px 18px!important;border-right:1px solid #1e1e1e!important}
+#watch #liveStats b{font-size:22px!important;letter-spacing:-.6px}
+#watch #liveStats small{color:#8d8d8d}
+.whoIn{border:1px solid #222;border-radius:10px;background:#0f0f0f;padding:16px 18px;margin:0 0 10px;display:grid;gap:10px}
+.whoHead{display:flex;align-items:center;gap:14px}.whoHead b{font:600 30px var(--mono);letter-spacing:-1px}.whoHead span{font-size:13px;color:#bbb;line-height:1.35}.whoHead small{color:#8d8d8d;font-size:12px}
+.whoBar{display:flex;height:10px;border-radius:3px;overflow:hidden;background:#1a1a1a}.whoBar i{display:block;height:100%}
+.whoKeys{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:#aaa}.whoKeys i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px}
+.whoTop{display:flex;gap:6px;flex-wrap:wrap}.whoTop .wtag{margin:0;font-size:11px;padding:4px 10px}
+#watch .monitorGrid section{background:#0d0d0f!important;border:1px solid #222!important;border-radius:10px!important;padding:14px!important}
+#watch button,#watch select{border-radius:6px;background:#141416;border-color:#2a2a2e}
+#watch #tape table{font-size:12px}#watch #tape td{padding:7px 4px;border-top:1px solid #1a1a1c}
+#watch #tape th{background:#0d0d0f;color:#777;font-weight:500}
+.side{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:4px;font:600 10px var(--mono)}.side.buy{background:#123426;color:#6ff0b4}.side.sell{background:#3a171c;color:#ff8f99}
+#watch #tape .wtag{max-width:110px}
+/* ---- chart bubbles */
+#watch button.fpTag{display:inline-flex;align-items:center;gap:5px;height:20px;padding:0 8px 0 6px;border-radius:20px;font:500 10.5px var(--mono);letter-spacing:0;background:#101214ee;backdrop-filter:blur(4px);box-shadow:0 2px 10px #000a;line-height:20px}
+#watch button.fpTag i{width:7px;height:7px;border-radius:50%;background:currentColor;flex-shrink:0}
+#watch button.fpTag em{font-style:normal;opacity:.6;margin-left:2px}
+#watch button.fpBuy{color:#7ff5c0;border:1px solid #2fbf8699}
+#watch button.fpSell{color:#ff9aa3;border:1px solid #ef5b5b99}
+#watch button.fpTag.fp-cluster,#watch button.fpTag.fp-likely{border-color:hsl(var(--h) 55% 55%);background:hsl(var(--h) 35% 10% / .93)}
+#watch button.fpTag.fp-cluster i,#watch button.fpTag.fp-likely i{background:hsl(var(--h) 80% 70%)}
+#watch button.fpTag.fp-likely{border-style:dashed}
+#watch button.fpTag.fp-copy{border-color:#f2b84b99}
+#watch button.fpDot{width:9px;height:9px;padding:0;border-radius:50%;background:currentColor;border:2px solid #0d0d0f}
+#watch button.fpTag:hover{z-index:12;transform:translate(-50%,-50%) scale(1.06);outline:none;filter:brightness(1.2)}
+#aiBadge{border-radius:20px!important;left:50%!important;transform:translateX(-50%)}
+.crHead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:42px 0 12px;flex-wrap:wrap}.crHead h2{font-size:22px;letter-spacing:-.6px}.crHead p{margin:4px 0 0}
+.crList{display:grid;gap:6px}.cr{display:grid;grid-template-columns:minmax(120px,1.3fr) 2fr 90px 90px 70px minmax(140px,1.4fr);gap:16px;align-items:center;padding:12px 16px;border:1px solid #1f1f1f;border-radius:9px;background:#0f0f0f;text-decoration:none!important;font-size:13px}
+.cr:hover{border-color:#444;background:#131313}.cr b{font:600 14px var(--mono)}.cr small{color:#8d8d8d;font-size:11px;display:block}
+.crBar{display:flex;height:8px;border-radius:3px;overflow:hidden;background:#1d1d1d}.crBar i{display:block;height:100%}
+.cr .fk{font:600 16px var(--mono)}.cr .fk.hi{color:#ff8f99}
+@media(max-width:850px){.cr{grid-template-columns:1fr 1fr}}
+.cgAttr{font:11px var(--mono);color:#8d8d8d;border:1px solid #2a2a2a;border-radius:20px;padding:5px 10px;text-decoration:none!important}.cgAttr:hover{color:#f2f2f2}.cgNote{display:block;margin-top:6px;font:11px var(--mono);color:#8d8d8d}
+</style></head>
+<body><main><header><a class="logo" href="/"><i></i>MemeQuant</a><nav class="mainnav"><a href="#" data-nav="">Wallets</a><a href="#ca" data-nav="ca">Token analysis</a><a href="#watch" data-nav="watch">Axiom Live</a></nav><a class="cgAttr" href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">Data by CoinGecko API</a><a class="extDl" href="/extension.zip" download>Extension ↓</a></header><section id="watch"  hidden></section><div id="caIntro" hidden><h1>Token analysis</h1><p class="lead">Paste a Pump.fun contract address. Every trader is matched against the wallet database: known wallets, groups, supply held and how they exited before.</p><form id="caForm" class="row"><input style="flex:1;min-width:0;font-family:var(--mono)" id="caMint" placeholder="Paste Solana CA · Pump.fun" aria-label="Token address" required maxlength="64" autocapitalize="off" spellcheck="false"><button>Analyze CA</button></form><small>New tokens load via CoinGecko on first request.</small><div id="crimed"></div></div><section id="caView" hidden aria-live="polite"></section><div id="network" hidden></div><div id="patterns" hidden></div>
+<div id="home"><div class="labels" style="float:right;margin-bottom:12px"><button id="backup">Export names</button><button id="restore">Import</button><input id="file" type="file" accept=".json" hidden></div><h1>Wallet database</h1><p class="lead">Every Pump.fun buyer we have indexed, and the groups of wallets that keep buying the same tokens together.</p><small id="range" aria-live="polite"></small><div class="stats" id="totals"></div>
+<div class="actions"><div class="tabs" id="types"><button class="active">All</button><button>Wallets</button><button>Raw groups</button><button>Operator clusters</button></div>
+<input id="search" placeholder="Search wallet, mint or token" aria-label="Search">
+<select id="size" aria-label="Size"><option value="">All buy sizes</option><option value="small">Small only · under $50</option><option value="large">Large · $250+</option><option value="mixed">Large + small</option><option value="whales">Multiple large wallets</option></select>
+<select id="category" aria-label="Manual category"><option value="">All categories</option><option value="named">All named</option><option value="bundle0">Bundle 0</option><option value="bundle1">Bundle 1</option><option value="dev0">Dev 0</option><option value="rug">Rug</option><option value="open">Unassigned</option><option value="other">Custom names</option></select>
+<select id="sort" aria-label="Sort by"><option value="rank">Pump.fun · Trading balance</option><option hidden value="fast">New tokens · within 5s</option><option value="members">Wallet count</option><option value="shared">Shared tokens</option><option value="provider">Solana · Realized PnL</option><option value="volume">Buy volume</option><option value="n">Token count</option></select></div>
+<details class="mqFilter" id="cardFilters"><summary>Filters +<span></span></summary><div class="mqFields"><label>Min balance ($)<input type="number" name="minBalance" step="any"></label><label>Max balance ($)<input type="number" name="maxBalance" step="any"></label><label>Min buy volume ($)<input type="number" name="minVolume" step="any"></label><label>Min tokens<input type="number" name="minTokens" step="any"></label><label>Min shared tokens<input type="number" name="minShared" step="any"></label><label>Min wallets<input type="number" name="minMembers" step="any"></label><label>Min CG PnL ($)<input type="number" name="minRealized" step="any"></label><button type="button">Reset filters</button></div></details><div id="compactBox"><label><input id="compact" type="checkbox" checked> <span id="compactText">Compact groups · show each wallet once</span></label><small id="compactHint">Prioritize larger groups with a high share of common tokens. Search keeps the selection fixed. Uncheck to see all variants.</small></div><div class="row"><p id="count"></p><small>Bars show balances for recently closed positions, oldest first.</small></div>
+<div id="cards" class="cards"></div><div class="pages"><button id="prev">Back</button><span id="page"></span><button id="next">Next</button></div><details><summary>Explore wallet pairs</summary><!--PAIRS--></details></div>
+<div id="detail" hidden><button id="goBack">← Overview</button><h1 id="heading"></h1><div id="leaderInfo"></div><div id="subtitle"></div><form id="rename" class="labels" style="margin-top:14px"><input aria-label="Name" maxlength="60" placeholder="Set a custom name" id="alias"><button>Save</button><button type="button" id="clearName">Reset</button><small id="status"></small></form>
+<div id="details" class="stats"></div>
+
+<div id="relations"><div class="row"><h2 id="relationTitle">Correlations</h2><select id="peerOrder" aria-label="Sort correlations"><option value="n">Shared tokens</option><option value="f">Buys within 5s</option><option value="j">Overlap</option></select></div>
+<details class="mqFilter" id="peerFilters"><summary>Filters +<span></span></summary><div class="mqFields"><label>Wallet or name<input type="search" name="search" step="any"></label><label>Min shared tokens<input type="number" name="shared" step="any"></label><label>Min buys within 5s<input type="number" name="fast" step="any"></label><label>Min overlap (%)<input type="number" name="overlap" step="any"></label><label>Relative entry<select name="timing"><option value="">Any</option><option value="1">Earlier</option><option value="2">Same time</option><option value="3">Later</option></select></label><button type="button">Reset filters</button></div></details><p id="relHint"></p><div class="tileGrid" id="relCards"></div>
+<div class="pages" id="relPager"><button id="relPrev">Back</button><small id="relPage"></small><button id="relNext">Next</button></div>
+<details id="outside" hidden><summary id="outsideTitle"></summary><p>These wallets are outside the group. Each card shows its strongest link to a member.</p><div id="outCards" class="tileGrid"></div></details></div>
+<div id="tokenBlock"><div class="row"><h2>Tokens purchased <small id="mintCount"></small></h2><div class="labels"><label><input id="joint" type="checkbox"> Shared only</label><input id="tokenSearch" placeholder="Search token or mint" aria-label="Search token or mint"></div></div>
+<details class="mqFilter" id="mintFilters"><summary>Filters +<span></span></summary><div class="mqFields"><label>Result<select name="result"><option value="">Any</option><option value="1">Profit</option><option value="2">Loss</option><option value="3">Break-even</option><option value="4">Unknown</option></select></label><label>Min PnL ($)<input type="number" name="min" step="any"></label><label>Max PnL ($)<input type="number" name="max" step="any"></label><label>Min linked wallets<input type="number" name="related" step="any"></label><label>Min buyers in card<input type="number" name="members" step="any"></label><label>Sort by<select name="order"><option value="">Default</option><option value="1">Newest</option><option value="2">Highest PnL</option><option value="3">Lowest PnL</option><option value="4">Most linked</option></select></label><button type="button">Reset filters</button></div></details><p id="tokenHint"></p><div class="tileGrid" id="tokens"></div><div class="pages" id="mintPager"><button id="mintPrev">Back</button><small id="mintPage"></small><button id="mintNext">Next</button></div></div>
+<div id="chartArea" hidden><div class="row chartControls"><label id="includeLabel"><input id="includePeers" type="checkbox"> Show up to three external wallets</label><button id="closeChart">Close chart ×</button></div>
+<section class="pad"><div class="row"><h2 id="tokenTitle"></h2><div class="tabs" id="intervals"></div></div>
+<p id="chartInfo"></p><div id="chart"></div><div class="labels" id="markerList"></div><p id="markerInfo"></p>
+<small>Data by CoinGecko API · TradingView Lightweight Charts™ © 2025 TradingView, Inc. · <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a> · UTC</small></section><section><div class="pad"><h2>Trades on chart</h2><p id="tradeNote"></p></div><div class="scroll"><table><thead><tr><th>Time · UTC</th><th>Wallet</th><th>Side</th><th>USD</th><th>MC or FDV ≈ USD</th><th>Token result</th><th>Transaction</th></tr></thead><tbody id="trades"></tbody></table></div></section><section><div class="pad"><h2>Wallet comparison</h2><p>Averages across all observed Pump.fun buys per address. Click an address to open its card.</p></div><div class="scroll"><table><thead><tr><th>Wallet</th><th>Mints</th><th>Avg. buy</th><th>Avg. time from pool creation</th><th>Avg. time to first sale</th><th>Avg. volume share</th><th>Avg. entry candle change</th><th>Solana PnL · CG</th></tr></thead><tbody id="metrics"></tbody></table></div></section>
+<section id="exitPanel" class="pad" hidden></section></div>
+<footer><details><summary>Methodology, coverage and limitations</summary>
+<p>CoinGecko · Pump.fun bonding curves. The sample combines up to 300 swaps per pool with wallet histories of varying length. The Bitquery archive supplied candidates for further queries. Coverage spans part of a month. A dash indicates missing data.</p>
+<p>MC ≈ historical USD price × circulating supply from a CoinGecko snapshot. When unavailable, FDV ≈ price × total supply. Supply changes since the trade are unknown. Names are saved locally in SQLite by address or exact group membership.</p><p>Trading balance equals sales minus purchases for fully closed positions with no observed negative balance. Transfers and external fees are excluded. CG shows realized PnL reported by CoinGecko for a mint or the Solana address over its reporting period. Both metrics are shown separately.</p>
+<p>Groups share at least three mints. Each pair needs at least 50% overlap (intersection divided by union) or three first buys within ±5 seconds. Groups may overlap. Size uses the median of average buy amounts per mint. Timing alone cannot establish common control or insider knowledge.</p>
+<p>Entry, time to first sale and candle movement refer to the first visible buy per mint. Average volume share is the mean of wallet buys divided by observed trading volume per mint. Entry candle change measures open to close over 1s or 1m. Other trades also affect it. Causal price impact is unknown.</p></details></footer></main>
+<script>CHART_LIB</script><script>const D={peers:{},positions:{},markets:{},summary:{}};
+APP_CODE</script></body></html>
