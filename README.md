@@ -4,8 +4,8 @@
 
 Built for **Long Tail: a CoinGecko API Hackathon on Solana** (Superteam Earn, 1–15 December 2026) · track **Analytics, Data & Media**.
 
-- **Live demo:** LIVE_DEMO_URL (read-only snapshot of real data; Axiom Live replays a recorded token)
-- **Demo video (≤3 min):** VIDEO_URL
+- **Live demo:** https://claude.ai/artifact/EZFiTYCcHycFbf8iaXvXrk (read-only snapshot of real data; Axiom Live replays a recorded token)
+- **Demo video (≤3 min):** https://x.com/snoxitrenching/status/2132604623622140170
 - **Market data:** [Data by CoinGecko API](https://www.coingecko.com/en/api) · **on-chain data:** Solana RPC
 
 ![Landing](docs/screenshots/1-landing.jpg)
@@ -74,7 +74,7 @@ Everything in this repository was built from 1 December 2026; the oldest project
 Requirements: macOS or Linux, Python 3.11+ and a CoinGecko API key (Analyst plan or higher for the onchain trades endpoint).
 
 ```sh
-git clone <this repo> && cd memequant
+git clone https://github.com/jonymony53/memequant.git && cd memequant
 python3 -m pip install -r requirements.txt
 cp .env.example .env            # add your CoinGecko API key
 python3 bulk.py 500             # build an initial archive from CoinGecko (takes a while)
