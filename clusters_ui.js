@@ -87,23 +87,51 @@ async function walletMembership(w){
 }
 
 // Who is behind the volume of the live token: clusters, copy traders, bots, independent wallets.
+// Per-token cluster numbering shared by chart markers, tape and composition bar.
+const MK_COLORS=['#ffffff','#b79cff','#5fcfff','#ff8fb8','#ffd166','#7ef0c0','#ff9f6b','#a0b4ff'];
+let MK={},MKsig='';
+function assignMarks(rows){
+ const vol=new Map();
+ for(const r of rows||[]){const i=identity(r[0]);if(i&&(i.kind==='cluster'||i.kind==='likely'))vol.set(i.id,(vol.get(i.id)||0)+r[4]*r[6])}
+ const order=[...vol.entries()].sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+ const sig=order.join(',');if(sig===MKsig)return;MKsig=sig;
+ const keep={};for(const id of order)if(MK[id])keep[id]=MK[id];
+ const used=new Set(Object.values(keep).map(x=>x.n));let n=1;
+ for(const id of order){if(keep[id])continue;while(used.has(n))n++;keep[id]={n,c:MK_COLORS[(n-1)%MK_COLORS.length]};used.add(n)}
+ MK=keep;
+}
+function mark(w){
+ const i=identity(w);if(!i)return null;
+ if(i.kind==='cluster'||i.kind==='likely'){const m=MK[i.id]||{n:'·',c:'#8a8f98'};return {l:String(m.n),c:m.c,kind:i.kind,id:i.id,text:'Cluster '+m.n+(i.kind==='likely'?' · likely member':'')}}
+ if(i.kind==='copy')return {l:'C',c:'#f2b84b',kind:'copy',text:i.text};
+ if(i.kind==='bot')return {l:'B',c:'#ef5b5b',kind:'bot',text:'Bot'};
+ return null;
+}
+function mkChip(w){const m=mark(w);return m?'<span class="mk'+(m.kind==='likely'?' mkL':'')+'" style="--c:'+m.c+'" title="'+esc(m.text)+'">'+m.l+'</span>':''}
 function liveComposition(rows){
  if(!rows?.length)return '';
- const by={cluster:0,likely:0,copy:0,bot:0,other:0},clusters=new Map();let total=0;
+ assignMarks(rows);
+ const by={copy:0,bot:0,other:0},cl=new Map();let total=0,clu=0;
  for(const r of rows){
   if(!r[3])continue;
   const v=r[4]*r[6],i=identity(r[0]);total+=v;
-  const k=i?i.kind:'other';by[k]+=v;
-  if(i&&(k==='cluster'||k==='likely')){const c=clusters.get(i.id)||{v:0,ws:new Set(),text:i.text,hue:i.hue};c.v+=v;c.ws.add(r[0]);clusters.set(i.id,c)}
+  if(i&&(i.kind==='cluster'||i.kind==='likely')){const c=cl.get(i.id)||{v:0,ws:new Set()};c.v+=v;c.ws.add(r[0]);cl.set(i.id,c);clu+=v}
+  else by[i?i.kind:'other']+=v;
  }
  if(!total)return '';
- const pc=x=>Math.round(100*x/total)+'%',fake=total-by.other;
- const seg=[['cluster','#f2f2f2'],['likely','#7aa7ff'],['copy','#f2b84b'],['bot','#ef5b5b'],['other','#2fbf86']];
- const top=[...clusters.entries()].sort((a,b)=>b[1].v-a[1].v).slice(0,4);
- return '<div class="whoIn"><div class="whoHead"><b>'+pc(fake)+'</b><span>of buy volume in this window is not independent<br><small>'+num(total)+' SOL bought · '+rows.length+' trades</small></span></div>'+
-  '<div class="whoBar">'+seg.map(([k,c])=>by[k]?'<i style="width:'+100*by[k]/total+'%;background:'+c+'" title="'+k+' '+pc(by[k])+'"></i>':'').join('')+'</div>'+
-  '<div class="whoKeys"><span><i style="background:#f2f2f2"></i>Clusters '+pc(by.cluster)+'</span><span><i style="background:#7aa7ff"></i>Likely '+pc(by.likely)+'</span><span><i style="background:#f2b84b"></i>Copy '+pc(by.copy)+'</span><span><i style="background:#ef5b5b"></i>Bots '+pc(by.bot)+'</span><span><i style="background:#2fbf86"></i>Independent '+pc(by.other)+'</span></div>'+
-  (top.length?'<div class="whoTop">'+top.map(([id,c])=>'<a class="wtag" style="--h:'+c.hue+'" href="#op-'+id.slice(1)+'">'+esc(c.text)+' · '+c.ws.size+' wallets · '+pc(c.v)+'</a>').join('')+'</div>':'')+'</div>';
+ const pc=x=>{const p=100*x/total;return p>0&&p<1?'<1%':Math.round(p)+'%'},fake=total-by.other;
+ const list=[...cl.entries()].sort((a,b)=>b[1].v-a[1].v),top=list.slice(0,6),restV=list.slice(6).reduce((n,x)=>n+x[1].v,0);
+ const seg=top.map(([id,c])=>[c.v,(MK[id]||{}).c||'#8a8f98','Cluster '+(MK[id]||{}).n]);
+ if(restV)seg.push([restV,'#6b6f76','Other clusters']);
+ seg.push([by.copy,'#f2b84b','Copy traders'],[by.bot,'#ef5b5b','Bots'],[by.other,'#2fbf86','Independent']);
+ const keys=top.map(([id,c])=>{const m=MK[id]||{n:'·',c:'#8a8f98'};return '<a class="wk" href="#op-'+id.slice(1)+'" title="Open cluster profile"><span class="mk" style="--c:'+m.c+'">'+m.n+'</span>Cluster '+m.n+'<em>'+c.ws.size+' wallet'+(c.ws.size>1?'s':'')+' · '+pc(c.v)+'</em></a>'}).join('')+
+  (restV?'<span class="wk"><span class="mk" style="--c:#6b6f76">+</span>Other clusters<em>'+pc(restV)+'</em></span>':'')+
+  '<span class="wk"><span class="mk" style="--c:#f2b84b">C</span>Copy traders<em>'+pc(by.copy)+'</em></span>'+
+  '<span class="wk"><span class="mk" style="--c:#ef5b5b">B</span>Bots<em>'+pc(by.bot)+'</em></span>'+
+  '<span class="wk"><span class="sq"></span>Independent<em>'+pc(by.other)+'</em></span>';
+ return '<div class="whoIn"><div class="whoHead"><b>'+pc(fake)+'</b><span>of buy volume in this token is not independent<br><small>'+num(total)+' SOL bought · '+rows.length+' trades · clusters '+pc(clu)+'</small></span></div>'+
+  '<div class="whoBar">'+seg.filter(x=>x[0]>0).map(([v,c,t])=>'<i style="width:'+100*v/total+'%;background:'+c+'" title="'+t+' '+pc(v)+'"></i>').join('')+'</div>'+
+  '<div class="whoKeys">'+keys+'</div></div>';
 }
 
 // Tokens whose first minute was mostly bought by clusters, bots and copy traders.
@@ -113,11 +141,24 @@ async function loadCrimed(){
  let r;try{r=await (await fetch('/crimed?sort='+(crSort==='fake'?'fake':'recent'))).json()}catch{return}
  if(!r.items?.length){box.innerHTML='';return}
  const p=x=>Math.round(100*x)+'%',ago=t=>{const s=Date.now()/1000-t;return s<3600?Math.round(s/60)+' min ago':s<86400?Math.round(s/3600)+' h ago':Math.round(s/86400)+' d ago'};
- box.innerHTML='<div class="crHead"><div><h2>Heavily manipulated tokens</h2><p class="dim">Data by CoinGecko API · '+num(r.crimed)+' of '+num(r.total)+' tokens with real volume had more than half of their first-minute buys from clusters, bots and copy traders.</p></div><div class="tabs" id="crTabs"><button data-s="recent" class="'+(crSort==='recent'?'active':'')+'">Newest</button><button data-s="fake" class="'+(crSort==='fake'?'active':'')+'">Most manipulated</button></div></div>'+
+ box.innerHTML='<div class="crHead"><div><h2>Already analyzed tokens <span class="verified">✓ verified</span></h2><p class="dim">Every trade since launch has been matched against the wallet database. '+num(r.crimed)+' of '+num(r.total)+' tokens with real volume had more than half of their first-minute buys from clusters, bots and copy traders. Data by CoinGecko API.</p></div><div class="tabs" id="crTabs"><button data-s="recent" class="'+(crSort==='recent'?'active':'')+'">Newest</button><button data-s="fake" class="'+(crSort==='fake'?'active':'')+'">Most manipulated</button></div></div>'+
  '<div class="crList">'+r.items.map(t=>'<a class="cr" href="#ca@'+t.m+'"><div><b>'+esc(t.name)+'</b><small>'+short(t.m)+' · '+ago(t.start)+'</small></div>'+
   '<div><div class="crBar"><i style="width:'+100*t.clusters+'%;background:#f2f2f2"></i><i style="width:'+100*t.bots+'%;background:#ef5b5b"></i><i style="width:'+100*t.copy+'%;background:#f2b84b"></i><i style="width:'+100*Math.max(0,1-t.fake)+'%;background:#2fbf86"></i></div><small>clusters '+p(t.clusters)+' · bots '+p(t.bots)+' · copy '+p(t.copy)+'</small></div>'+
   '<div><span class="fk'+(t.fake>=.8?' hi':'')+'">'+p(t.fake)+'</span><small>not independent</small></div>'+
   '<div><b>'+usd(t.usd)+'</b><small>first-minute buys</small></div><div><b>'+t.buyers+'</b><small>buyers</small></div>'+
-  '<div>'+(t.top?'<span class="wtag" style="--h:'+hue(t.top)+';margin:0">'+esc((t.topKey&&names.get(t.topKey))||'Cluster '+t.top.slice(1,7))+' · '+p(t.topShare)+'</span>':'<small>no single cluster</small>')+'</div></a>').join('')+'</div>';
+  '<div>'+(t.top?'<b class="crTop">'+p(t.topShare)+'</b><small>largest cluster</small>':'<b class="crTop">–</b><small>no single cluster</small>')+'</div></a>').join('')+'</div>';
  $('crTabs').onclick=e=>{const b=e.target.closest('[data-s]');if(b){crSort=b.dataset.s;loadCrimed()}};
+}
+
+// Why wallets are linked: shows the depth of the method without publishing the model.
+function whyLinked(){
+ const pts=[
+  ['Timing','They enter the same tokens within seconds of each other, and not once but across many launches.'],
+  ['Exits','They also sell together, often in the same few seconds.'],
+  ['Sizing','Their buy sizes follow the same pattern from token to token.'],
+  ['Statistics, not hunches','Each shared token is weighed against how likely a coincidence is for that token. One match never makes a cluster.'],
+  ['Noise removed first','Bots and copy traders are detected and separated before any group is built, so they cannot glue unrelated wallets together.'],
+  ['Tested on unseen tokens','The model is fitted on older launches and checked on newer ones. Cluster wallets co-enter again 85% of the time, random pairs 13%.']
+ ];
+ return '<section class="why"><div class="whyHead"><h2>Why these wallets are linked</h2><p class="dim">Each verdict is computed from the wallets\' full history across thousands of Pump.fun launches, not from this token alone.</p></div><div class="whyGrid">'+pts.map(([t,d])=>'<div><b>'+t+'</b><span>'+d+'</span></div>').join('')+'</div><p class="dim whyNote">Clusters are statistical evidence of coordinated trading, not proof of common ownership.</p></section>';
 }

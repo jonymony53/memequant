@@ -98,23 +98,30 @@ function footprints(plot,series,m,ticket){
     if(!batch.length)continue;
     const c=series.priceToCoordinate(side?cell.bar.low:cell.bar.high);
     if(c==null)continue;
-    const wallets=[...new Set(batch.map(r=>r[0]))];
-    const lead=wallets[0],who=ident(lead),labelText=title(lead).slice(0,14)+(wallets.length>1?' +'+(wallets.length-1):'');
-    const sol=batch.reduce((n,r)=>n+r[4]*r[6],0);
-    const y=Math.round(Math.max(11,Math.min(height-35,c+(side?19:-19))));
-    const w=40+labelText.length*6.2;
-    const button=document.createElement('button');
-    const room=x>w/2&&x<width-w/2&&!blocks.some(([a,b,r])=>Math.abs(a-x)<(r+w)/2+4&&Math.abs(b-y)<22);
-    button.className='fpTag '+(side?'fpBuy':'fpSell')+(room?'':' fpDot')+(who?' fp-'+who.kind:'');
-    if(who?.hue!=null)button.style.setProperty('--h',who.hue);
-    button.title=(side?'Buy · ':'Sell · ')+wallets.map(x=>title(x)+(ident(x)?' ('+(typeof shortIdentity==='function'?shortIdentity(x):'')+')':'')).join(', ');
-    button.setAttribute('aria-label',button.title);
-    button.innerHTML=room?'<i></i>'+esc(labelText)+'<em>'+(sol>=10?Math.round(sol):sol>=1?sol.toFixed(1):sol>=.01?sol.toFixed(2):'<.01')+'</em>':'';
-    button.style.left=x+'px';button.style.top=y+'px';
-    button.onclick=()=>select(cell.rows,cell.rows.indexOf(batch[0]));
-    if(room)blocks.push([x,y,w]);
-    else if(blocks.some(([a,b,r])=>Math.abs(a-x)<r/2+4&&Math.abs(b-y)<14))continue;
-    frag.append(button);
+    const groupsBy=new Map();
+    for(const r of batch){
+     const mk=typeof mark==='function'?mark(r[0]):null;
+     const key=mk?mk.l+mk.c:'n:'+r[0];
+     const nm=names.get(r[0])||'';
+     const g=groupsBy.get(key)||{mk:mk||{l:(nm||'?').slice(0,1).toUpperCase(),c:'#d7d9dd',text:nm||title(r[0])},rows:[],sol:0,ws:new Set()};
+     g.rows.push(r);g.sol+=r[4]*r[6];g.ws.add(r[0]);groupsBy.set(key,g);
+    }
+    const list=[...groupsBy.values()].sort((a,b)=>b.sol-a.sol).slice(0,3);
+    list.forEach((g,k)=>{
+     const size=Math.round(Math.min(24,15+Math.log2(1+g.sol)*2.2));
+     const y=Math.round(Math.max(10,Math.min(height-30,c+(side?1:-1)*(size/2+6+k*(size+3)))));
+     if(blocks.some(([a,b,r])=>Math.abs(a-x)<(r+size)/2&&Math.abs(b-y)<(r+size)/2))return;
+     const button=document.createElement('button');
+     button.className='fpMk '+(side?'mkBuy':'mkSell')+(g.mk.kind==='likely'?' mkL':'');
+     button.style.setProperty('--c',g.mk.c);button.style.setProperty('--s',size+'px');
+     button.textContent=g.mk.l;
+     const solTxt=g.sol>=10?Math.round(g.sol):g.sol>=1?g.sol.toFixed(1):g.sol>=.01?g.sol.toFixed(2):'<0.01';
+     button.title=(side?'Buy':'Sell')+' · '+g.mk.text+' · '+g.ws.size+' wallet'+(g.ws.size>1?'s':'')+' · '+solTxt+' SOL';
+     button.setAttribute('aria-label',button.title);
+     button.style.left=x+'px';button.style.top=y+'px';
+     button.onclick=()=>select(cell,cell.rows.indexOf(g.rows[0]));
+     blocks.push([x,y,size]);frag.append(button);
+    });
    }
   }
   layer.replaceChildren(frag);
@@ -146,9 +153,10 @@ function footprints(plot,series,m,ticket){
   for(const c of cells.values()){
    c.marked.sort((x,y)=>score(y)-score(x));c.rows.sort((x,y)=>score(y)-score(x));
   }
+  if(typeof assignMarks==='function')assignMarks(a.rows);
   renderFlow(cells,a,step);
   feed=filtered.slice(-32).reverse();
-  tape.innerHTML=grid(['Time','Wallet','SOL'],feed.map((r,i)=>[date(r[1]).slice(11,19),'<button class="fpTrade" data-swap="'+i+'">'+esc(names.get(r[0])||short(r[0]))+'</button>'+(typeof walletTag==='function'?walletTag(r[0]):''),'<span class="side '+(r[3]?'buy':'sell')+'">'+(r[3]?'B':'S')+'</span> '+num(r[4]*r[6])]));
+  tape.innerHTML=grid(['Time','Wallet','SOL'],feed.map((r,i)=>[date(r[1]).slice(11,19),'<button class="fpTrade" data-swap="'+i+'">'+esc(names.get(r[0])||short(r[0]))+'</button>'+(typeof mkChip==='function'?mkChip(r[0]):''),'<span class="side '+(r[3]?'buy':'sell')+'">'+(r[3]?'B':'S')+'</span> '+num(r[4]*r[6])]));
   schedule();
  };
 }

@@ -193,6 +193,32 @@ p.lead{font-size:15px;color:#a8a8a8;max-width:640px;margin:0 0 22px}
 .cr .fk{font:600 16px var(--mono)}.cr .fk.hi{color:#ff8f99}
 @media(max-width:850px){.cr{grid-template-columns:1fr 1fr}}
 .cgAttr{font:11px var(--mono);color:#8d8d8d;border:1px solid #2a2a2a;border-radius:20px;padding:5px 10px;text-decoration:none!important}.cgAttr:hover{color:#f2f2f2}.cgNote{display:block;margin-top:6px;font:11px var(--mono);color:#8d8d8d}
+
+#watch button.fpMk,.fpMk{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;width:var(--s);height:var(--s);border-radius:50%;border:0;padding:0;background:var(--c);color:#0b0c0e;font:700 10px/var(--s) var(--mono);text-align:center;cursor:pointer;box-shadow:0 0 0 2px #0c0c0c,0 2px 8px #000b;z-index:5;transition:transform .12s}
+#watch button.fpMk.mkSell{background:color-mix(in srgb,var(--c) 30%,#0c0c0c);color:var(--c)}
+#watch button.fpMk.mkL{opacity:.72}
+#watch button.fpMk:hover{transform:translate(-50%,-50%) scale(1.18);z-index:12}
+.mk{display:inline-block;width:16px;height:16px;border-radius:50%;background:var(--c);color:#0b0c0e;font:700 9.5px/16px var(--mono);text-align:center;margin-left:6px;vertical-align:middle;flex-shrink:0}
+.mk.mkL{opacity:.72}
+.whoBar{height:12px;gap:2px;background:transparent}
+.whoBar i{border-radius:2px}
+.whoKeys{gap:10px 22px;align-items:center}
+.wk{display:inline-flex;align-items:center;gap:7px;color:#d2d4d8;font-size:12.5px;text-decoration:none}
+a.wk:hover{color:#fff}
+.wk .mk{margin:0}
+.wk em{font-style:normal;color:#8d9096}
+.wk .sq{display:inline-block;width:16px;height:16px;border-radius:50%;background:#2fbf86}
+
+.verified{font:500 12px var(--mono);color:#2fbf86;margin-left:10px;vertical-align:middle;letter-spacing:0}
+.crTop{display:block;font:600 15px var(--mono);color:#f2f2f2}
+.why{border:1px solid #222;border-radius:12px;background:#0f0f0f;padding:22px 24px;margin:14px 0}
+.why h2{margin:0 0 4px;font-size:18px}
+.whyGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 28px;margin:18px 0 14px}
+.whyGrid div{display:grid;gap:5px}
+.whyGrid b{font-size:13.5px;color:#f2f2f2}
+.whyGrid span{font-size:13px;color:#a9acb2;line-height:1.45}
+.whyNote{font-size:12px;margin:0}
+@media(max-width:900px){.whyGrid{grid-template-columns:1fr}}
 </style></head>
 <body><main><header><a class="logo" href="/"><i></i>MemeQuant</a><nav class="mainnav"><a href="#" data-nav="">Wallets</a><a href="#ca" data-nav="ca">Token analysis</a><a href="#watch" data-nav="watch">Axiom Live</a></nav><a class="cgAttr" href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">Data by CoinGecko API</a><a class="extDl" href="/extension.zip" download>Extension ↓</a></header><section id="watch"  hidden></section><div id="caIntro" hidden><h1>Token analysis</h1><p class="lead">Paste a Pump.fun contract address. Every trader is matched against the wallet database: known wallets, groups, supply held and how they exited before.</p><form id="caForm" class="row"><input style="flex:1;min-width:0;font-family:var(--mono)" id="caMint" placeholder="Paste Solana CA · Pump.fun" aria-label="Token address" required maxlength="64" autocapitalize="off" spellcheck="false"><button>Analyze CA</button></form><small>New tokens load via CoinGecko on first request.</small><div id="crimed"></div></div><section id="caView" hidden aria-live="polite"></section><div id="network" hidden></div><div id="patterns" hidden></div>
 <div id="home"><div class="labels" style="float:right;margin-bottom:12px"><button id="backup">Export names</button><button id="restore">Import</button><input id="file" type="file" accept=".json" hidden></div><h1>Wallet database</h1><p class="lead">Every Pump.fun buyer we have indexed, and the groups of wallets that keep buying the same tokens together.</p><small id="range" aria-live="polite"></small><div class="stats" id="totals"></div>

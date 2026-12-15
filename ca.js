@@ -32,7 +32,7 @@ async function caView(m,ticket,online=false,focus=''){
  $('caMint').value=m;
  if(!focus||!$('caBrief')||view.dataset.mint!==m){
   const keep=view.dataset.mint===m&&$('caBrief');
-  if(!keep){clearAlpha();view.innerHTML='<div id="caBrief"></div><div id="caClusters"></div><div id="caDetails"></div>'}
+  if(!keep){clearAlpha();view.innerHTML='<div id="caBrief"></div><div id="caWhy">'+(typeof whyLinked==='function'?whyLinked():'')+'</div><div id="caClusters"></div><div id="caDetails"></div>'}
   const panel=$('caBrief');
   const msg=document.createElement('p');msg.textContent=online?'Loading CoinGecko…':'Calculating comparison…';
   panel.querySelector('.progress')?.remove();msg.className='progress';panel.prepend(msg);
