@@ -86,7 +86,7 @@ python3 start_dashboard.py      # starts the app, live stream, importer and mode
 
 Open http://127.0.0.1:8796/ (landing) or http://127.0.0.1:8796/app.
 
-**Extension:** open `chrome://extensions` or `brave://extensions`, enable developer mode, “Load unpacked”, select `Brave-MemeQuant/`. Keep the app open, then open any token on axiom.trade.
+**Extension (works for everyone, no local setup):** download [MemeQuant-extension.zip](https://51-20-127-61.sslip.io/extension.zip) and unzip it (or use the `Brave-MemeQuant/` folder from this repo). Open `chrome://extensions` or `brave://extensions`, enable developer mode, click “Load unpacked” and select the folder. Open [the MemeQuant app](https://51-20-127-61.sslip.io/app#watch) in one tab and any Solana token on axiom.trade in another, and the app follows the token you are looking at. The extension also works with a local instance on `127.0.0.1:8796`.
 
 **Offline demo (no key needed):** `cd docs/demo && python3 -m http.server 8000`, then open http://localhost:8000. This is the same snapshot as the live demo.
 

@@ -1,5 +1,6 @@
-const localPatterns=['http://127.0.0.1/*','http://localhost/*'];
-const isLocal=url=>/^http:\/\/(127\.0\.0\.1|localhost):8796\/(app\/?|index\.html)([?#].*)?$/.test(url||'');
+const HOSTED='https://51-20-127-61.sslip.io';
+const localPatterns=[HOSTED+'/*','http://127.0.0.1/*','http://localhost/*'];
+const isLocal=url=>[HOSTED+'/app',HOSTED+'/app/',HOSTED+'/index.html'].includes((url||'').split(/[?#]/)[0])||/^http:\/\/(127\.0\.0\.1|localhost):8796\/(app\/?|index\.html)([?#].*)?$/.test(url||'');
 const axiom=url=>/^https:\/\/(www\.)?axiom\.trade\//.test(url||'');
 function mint(url){
  if(!axiom(url))return '';
@@ -20,7 +21,7 @@ async function sync(tab){
  const ticket=++seq;
  const targets=(await chrome.tabs.query({url:localPatterns})).filter(t=>isLocal(t.url));
  if(ticket!==seq)return;
- if(!targets.length){badge('OFF','Open MemeQuant (127.0.0.1:8796/app) in this browser');return}
+ if(!targets.length){badge('OFF','Open MemeQuant ('+HOSTED.replace('https://','')+'/app) in this browser');return}
  const changed=m!==latest||lastTab!==tab.id;
  latest=m;lastTab=tab.id;
  const results=await Promise.all(targets.map(async t=>{
@@ -54,5 +55,5 @@ chrome.runtime.onMessage.addListener((msg,sender)=>{
 chrome.action.onClicked.addListener(async()=>{
  const open=(await chrome.tabs.query({url:localPatterns})).find(t=>isLocal(t.url));
  if(open){chrome.tabs.update(open.id,{active:true});chrome.windows.update(open.windowId,{focused:true})}
- else chrome.tabs.create({url:'http://127.0.0.1:8796/app#watch'});
+ else chrome.tabs.create({url:HOSTED+'/app#watch'});
 });

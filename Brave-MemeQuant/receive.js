@@ -1,4 +1,4 @@
-if(location.port==='8796'&&['/app','/app/','/index.html'].includes(location.pathname)){
+if((location.origin==='https://51-20-127-61.sslip.io'||location.port==='8796')&&['/app','/app/','/index.html'].includes(location.pathname)){
  const html=document.documentElement;
  let last='';
  chrome.runtime.onMessage.addListener(({m},sender,reply)=>{
