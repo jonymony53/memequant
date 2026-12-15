@@ -4,7 +4,8 @@
 
 Built for **Long Tail: a CoinGecko API Hackathon on Solana** (Superteam Earn, 1–15 December 2026) · track **Analytics, Data & Media**.
 
-- **Live demo:** https://claude.ai/artifact/EZFiTYCcHycFbf8iaXvXrk (read-only snapshot of real data; Axiom Live replays a recorded token)
+- **Live app:** https://51-20-127-61.sslip.io/ (hosted on AWS, live Solana stream + CoinGecko data; extension download included)
+- **Static demo (backup):** https://claude.ai/artifact/EZFiTYCcHycFbf8iaXvXrk (read-only snapshot of real data; Axiom Live replays a recorded token)
 - **Demo video (≤3 min):** https://x.com/snoxitrenching/status/2132604623622140170
 - **Market data:** [Data by CoinGecko API](https://www.coingecko.com/en/api) · **on-chain data:** Solana RPC
 
