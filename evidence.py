@@ -2,13 +2,19 @@ from bulk import connect,ROOT,request,ADDRESS,ts
 from research import CACHE,save,parallel
 from check_launch import creation
 import subprocess
+import os
+RPCS=[u for u in (os.environ.get("SOLANA_RPC_URL"),"https://api.mainnet-beta.solana.com","https://solana-rpc.publicnode.com") if u]
 def rpc(method,params):
  data=json.dumps(dict(jsonrpc="2.0",id=1,method=method,params=params))
- r=subprocess.run(["curl","-fsS","--max-time","25","--retry","1","-H","Content-Type: application/json","--data-binary","@-","https://api.mainnet-beta.solana.com"],input=data,text=True,capture_output=True)
- if r.returncode:raise RuntimeError(r.stderr[:100])
- payload=json.loads(r.stdout)
- if "error" in payload:raise RuntimeError(str(payload["error"])[:100])
- return payload["result"]
+ last="no RPC"
+ for url in RPCS:
+  r=subprocess.run(["curl","-fsS","--max-time","6","-H","Content-Type: application/json","--data-binary","@-",url],input=data,text=True,capture_output=True)
+  if r.returncode:last=url+" "+r.stderr[:100];continue
+  try:payload=json.loads(r.stdout)
+  except ValueError:last=url+" bad response";continue
+  if "error" in payload:last=url+" "+str(payload["error"])[:100];continue
+  return payload["result"]
+ raise RuntimeError(last)
 import sqlite3,json,time,sys
 def candidates():
  d=sqlite3.connect(ROOT/'analysis.sqlite')

@@ -216,7 +216,8 @@ class Handler(BaseHTTPRequestHandler):
    mint=q.get('m','')
    if not valid(mint):return self.send_error(400)
    try:result=resolve_watch(mint)
-   except Exception:result=dict(error='Solana-Prüfung fehlgeschlagen')
+   except Exception as e:
+    print('mode check failed',mint,repr(e)[:300],flush=True);result=dict(error='Solana-Prüfung fehlgeschlagen')
    return self.send(json.dumps(result).encode())
   if path=='/scanner.html':return self.send((ROOT/'scanner.html').read_bytes(),'text/html')
   try:
